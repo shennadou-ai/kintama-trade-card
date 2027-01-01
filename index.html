@@ -1,2069 +1,192 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>KINTAMA TRADE CARD | ミームトレカバトル</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Noto+Sans+JP:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --bg-dark: #090a14;
-      --neon-pink: #ff2a85;
-      --neon-cyan: #00f0ff;
-      --neon-gold: #ffd700;
-      --neon-purple: #b537f2;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KINTAMA TRADE CARD</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    background: #070b14;
+    color: #f8fafc;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .app { max-width: 520px; margin: 0 auto; }
+  .header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .logo {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 65%, #7c3aed);
+  }
+  .title { font-size: 20px; font-weight: 800; letter-spacing: 0.04em; }
+  .subtitle { font-size: 12px; color: #94a3b8; }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+  .topbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill, button {
+    border: 0; border-radius: 999px; padding: 10px 14px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .point-pill {
+    background: #111827; border: 1px solid #38bdf8;
+    color: #e0f2fe; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .bonus-btn { background: #facc15; color: #111827; }
+  .reset-btn { background: #3f1d2e; color: #fda4af; border: 1px solid #fb7185; }
 
-    body {
-      font-family: 'Noto Sans JP', sans-serif;
-      background-color: var(--bg-dark);
-      color: #f8fafc;
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(181, 55, 242, 0.12) 0%, transparent 45%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+  .tab-btn {
+    background: #111827; color: #cbd5e1; border: 1px solid #1e293b;
+    border-radius: 12px; padding: 10px 6px;
+  }
+  .tab-btn.active { background: #0f172a; color: #fff; border-color: #38bdf8; }
 
-    .font-pop { font-family: 'Mochiy Pop One', 'Noto Sans JP', sans-serif; }
-    .font-cyber { font-family: 'Orbitron', sans-serif; }
+  .panel {
+    background: #0f172a; border: 1px solid #1e293b;
+    border-radius: 18px; padding: 16px; margin-bottom: 14px;
+  }
+  .banner-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .banner-sub { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+  .rates { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rate { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #1e293b; font-weight: 700; }
 
-    /* カスタムスクロールバー */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f1123; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+  .card-box {
+    margin: 14px auto;
+    width: 240px; min-height: 290px; border-radius: 22px;
+    padding: 18px; text-align: center;
+    background: linear-gradient(160deg, #312e81, #581c87 55%, #0f172a);
+    border: 2px solid #22d3ee;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .emoji { font-size: 64px; margin: 12px 0; }
+  .gacha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gacha-1 { background: #06b6d4; color: #04131a; }
+  .gacha-5 { background: #9333ea; color: #fff; }
+  .gacha-10 {
+    grid-column: 1 / -1;
+    background: linear-gradient(90deg, #f59e0b, #facc15);
+    color: #111827;
+  }
 
-    /* ネオンテキスト＆ボタン */
-    .neon-title {
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.65), 0 0 24px rgba(255, 42, 133, 0.55);
-    }
-
-    .neon-btn-pink {
-      background: linear-gradient(135deg, #ff2a85, #b537f2);
-      box-shadow: 0 0 16px rgba(255, 42, 133, 0.45), inset 0 1px 0 rgba(255,255,255,0.4);
-      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .neon-btn-pink:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 0 26px rgba(255, 42, 133, 0.7), inset 0 1px 0 rgba(255,255,255,0.6);
-    }
-    .neon-btn-pink:active:not(:disabled) { transform: scale(0.96); }
-
-    .neon-btn-cyan {
-      background: linear-gradient(135deg, #00b8ff, #00f0ff);
-      color: #06101e;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45), inset 0 1px 0 rgba(255,255,255,0.6);
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
-    }
-    .neon-btn-cyan:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.75);
-    }
-    .neon-btn-cyan:active:not(:disabled) { transform: scale(0.96); }
-
-    .neon-btn-gold {
-      background: linear-gradient(135deg, #f59e0b, #fde047);
-      color: #1c1000;
-      box-shadow: 0 0 16px rgba(255, 215, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.7);
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
-    }
-    .neon-btn-gold:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 0 26px rgba(255, 215, 0, 0.8);
-    }
-    .neon-btn-gold:active:not(:disabled) { transform: scale(0.96); }
-
-    .neon-btn-emerald {
-      background: linear-gradient(135deg, #10b981, #34d399);
-      color: #052e16;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255,255,255,0.6);
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
-    }
-    .neon-btn-emerald:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(52, 211, 153, 0.75);
-    }
-    .neon-btn-emerald:active:not(:disabled) { transform: scale(0.96); }
-
-    /* =========================================
-       トレカ 3Dチルト & ホログラム演出
-       ========================================= */
-    .card-scene { perspective: 1000px; }
-
-    .tcg-card {
-      position: relative;
-      border-radius: 16px;
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
-      user-select: none;
-      --rx: 0deg;
-      --ry: 0deg;
-      --mx: 50%;
-      --my: 50%;
-      --glare-op: 0;
-      transform: rotateX(var(--rx)) rotateY(var(--ry));
-    }
-
-    .tcg-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #13162b;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* レアリティ枠 */
-    .rarity-N {
-      padding: 4px;
-      background: linear-gradient(145deg, #94a3b8, #475569, #cbd5e1);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-    }
-    .rarity-R {
-      padding: 4px;
-      background: linear-gradient(145deg, #38bdf8, #1d4ed8, #7dd3fc, #2563eb);
-      box-shadow: 0 6px 22px rgba(56, 189, 248, 0.4);
-    }
-    .rarity-SR {
-      padding: 5px;
-      background: linear-gradient(135deg, #ffd700, #b537f2, #ff2a85, #ffd700);
-      background-size: 300% 300%;
-      animation: borderShift 4s linear infinite;
-      box-shadow: 0 8px 28px rgba(181, 55, 242, 0.55), 0 0 12px rgba(255, 215, 0, 0.35);
-    }
-    .rarity-UR {
-      padding: 5px;
-      background: linear-gradient(125deg, #ff0080, #ff8c00, #ffe600, #00ff88, #00f0ff, #b537f2, #ff0080);
-      background-size: 400% 400%;
-      animation: borderShift 2.8s linear infinite;
-      box-shadow: 0 10px 36px rgba(0, 240, 255, 0.6), 0 0 22px rgba(255, 42, 133, 0.55);
-    }
-
-    @keyframes borderShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .card-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: 14px;
-      opacity: var(--glare-op);
-      transition: opacity 0.25s ease;
-      background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.12) 32%, transparent 65%);
-      mix-blend-mode: overlay;
-      z-index: 20;
-    }
-
-    .card-holo {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: 14px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      z-index: 15;
-    }
-
-    .rarity-SR .card-holo {
-      opacity: calc(0.28 + var(--glare-op) * 0.45);
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 215, 0, 0.45) 38%, rgba(255, 42, 133, 0.35) 50%, rgba(0, 240, 255, 0.4) 62%, transparent 80%);
-      background-size: 250% 250%;
-      background-position: var(--mx) var(--my);
-      mix-blend-mode: color-dodge;
-    }
-
-    .rarity-UR .card-holo {
-      opacity: calc(0.45 + var(--glare-op) * 0.55);
-      background: repeating-linear-gradient(
-        125deg,
-        rgba(255, 0, 128, 0.35) 0%,
-        rgba(255, 230, 0, 0.35) 12%,
-        rgba(0, 255, 136, 0.35) 24%,
-        rgba(0, 240, 255, 0.35) 36%,
-        rgba(181, 55, 242, 0.35) 48%
-      );
-      background-size: 260% 260%;
-      background-position: var(--mx) var(--my);
-      mix-blend-mode: color-dodge;
-      filter: contrast(1.2) saturate(1.4);
-    }
-
-    .rarity-UR .card-sparkle {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 18;
-      background-image:
-        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
-        radial-gradient(2px 2px at 75% 20%, #fde047, transparent),
-        radial-gradient(2.5px 2.5px at 40% 70%, #00f0ff, transparent),
-        radial-gradient(2px 2px at 85% 65%, #ff2a85, transparent),
-        radial-gradient(1.5px 1.5px at 55% 40%, #fff, transparent);
-      animation: sparklePulse 2.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes sparklePulse {
-      0% { opacity: 0.35; }
-      100% { opacity: 0.95; }
-    }
-
-    /* 未所持シルエット */
-    .card-locked .art-area,
-    .card-locked .card-text-area {
-      filter: brightness(0) saturate(0) opacity(0.35);
-    }
-
-    /* パック開封アニメーション */
-    .pack-visual {
-      width: 220px;
-      height: 310px;
-      border-radius: 18px;
-      background: linear-gradient(160deg, #1e1b4b 0%, #3b0764 40%, #831843 85%, #0f172a 100%);
-      border: 3px solid rgba(0, 240, 255, 0.7);
-      box-shadow: 0 0 35px rgba(181, 55, 242, 0.55), 0 0 60px rgba(0, 240, 255, 0.25);
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.25s ease;
-    }
-    .pack-visual:hover { transform: translateY(-6px) scale(1.03); }
-    .pack-visual::before {
-      content: '';
-      position: absolute;
-      inset: -50%;
-      background: conic-gradient(from 0deg, transparent, rgba(0,240,255,0.28), transparent, rgba(255,42,133,0.28), transparent);
-      animation: spinSlow 6s linear infinite;
-    }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-    .pack-ripping { animation: packRip 0.8s ease-in-out forwards; }
-    @keyframes packRip {
-      0% { transform: scale(1) rotate(0deg); filter: brightness(1); }
-      25% { transform: scale(1.06) rotate(-4deg); filter: brightness(1.4); }
-      50% { transform: scale(1.1) rotate(4deg); filter: brightness(2.2); }
-      75% { transform: scale(1.16) rotate(-2deg); filter: brightness(3); opacity: 0.9; }
-      100% { transform: scale(1.55); filter: brightness(4); opacity: 0; }
-    }
-
-    /* カードめくり */
-    .flip-wrapper { perspective: 900px; cursor: pointer; }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .flip-wrapper.flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 16px;
-    }
-    .flip-front { transform: rotateY(180deg); }
-    .flip-back {
-      background: linear-gradient(145deg, #171936, #2d1b4e);
-      border: 3px solid #00f0ff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-    }
-
-    /* バトルアニメーション */
-    @keyframes shakeHit {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-10px) rotate(-2deg); filter: brightness(2) saturate(2); }
-      40% { transform: translateX(10px) rotate(2deg); }
-      60% { transform: translateX(-8px); filter: brightness(1.6); }
-      80% { transform: translateX(8px); }
-    }
-    .anim-hit { animation: shakeHit 0.42s ease; }
-
-    @keyframes attackPlayer {
-      0% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-28px) scale(1.08); }
-      100% { transform: translateY(0) scale(1); }
-    }
-    .anim-atk-player { animation: attackPlayer 0.35s ease; }
-
-    @keyframes attackCpu {
-      0% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(28px) scale(1.08); }
-      100% { transform: translateY(0) scale(1); }
-    }
-    .anim-atk-cpu { animation: attackCpu 0.35s ease; }
-
-    @keyframes dmgFloat {
-      0% { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
-      20% { opacity: 1; transform: translate(-50%, -18px) scale(1.25); }
-      80% { opacity: 1; transform: translate(-50%, -46px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.8); }
-    }
-    .dmg-popup {
-      position: absolute;
-      left: 50%;
-      top: 30%;
-      pointer-events: none;
-      z-index: 40;
-      animation: dmgFloat 0.9s ease-out forwards;
-      text-shadow: 0 3px 0 #000, 0 0 12px rgba(0,0,0,0.9);
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.86) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .anim-pop-in { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-    @keyframes tradeSwapPulse {
-      0% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.12) rotate(180deg); filter: brightness(1.8); }
-      100% { transform: scale(1) rotate(360deg); }
-    }
-    .anim-trade-swap { animation: tradeSwapPulse 0.7s ease-in-out; }
-
-    .screen-flash {
-      position: fixed;
-      inset: 0;
-      background: white;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 100;
-    }
-    .flash-active { animation: screenFlashAnim 0.45s ease-out forwards; }
-    @keyframes screenFlashAnim {
-      0% { opacity: 0.75; }
-      100% { opacity: 0; }
-    }
-
-    .tab-active {
-      background: linear-gradient(135deg, rgba(0,240,255,0.22), rgba(255,42,133,0.22));
-      border-color: var(--neon-cyan) !important;
-      color: #fff !important;
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
-    }
-  </style>
+  .grid-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .mini-card {
+    background: #111827; border: 1px solid #334155;
+    border-radius: 14px; padding: 12px;
+  }
+  .mini-card.locked { opacity: 0.45; }
+  .rarity { font-size: 11px; font-weight: 800; color: #facc15; }
+  .status { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; white-space: pre-line; }
+  .hidden { display: none; }
+</style>
 </head>
-<body class="pb-16">
-  <!-- 画面フラッシュ演出 -->
-  <div id="screen-flash" class="screen-flash"></div>
-
-  <!-- ヘッダー -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090a14]/88 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <!-- ロゴ -->
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff2a85] via-[#ffd700] to-[#00f0ff] flex items-center justify-center shadow-lg shadow-cyan-500/30 text-xl shrink-0">
-          🟡
-        </div>
-        <div>
-          <h1 class="font-cyber text-base sm:text-xl font-black tracking-wider text-white neon-title leading-none">
-            KINTAMA TRADE CARD
-          </h1>
-          <p class="text-[10px] sm:text-xs text-cyan-300/90 font-bold tracking-widest">オリジナルミームトレカ＆バトル</p>
-        </div>
-      </div>
-
-      <!-- ポイント・デイリーボーナス・ミュート -->
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-yellow-400/50 rounded-full px-3 py-1 shadow-inner">
-          <span class="text-sm">💎</span>
-          <span id="coin-display" class="font-cyber font-black text-yellow-300 text-sm sm:text-base">600</span>
-          <span class="text-[10px] text-yellow-200 font-bold">P</span>
-        </div>
-
-        <button id="bonus-btn" onclick="claimBonus()" class="neon-btn-gold text-[11px] sm:text-xs font-black px-2.5 sm:px-3 py-1.5 rounded-full whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none">
-          +600P ボーナス
-        </button>
-
-        <button id="mute-btn" onclick="toggleMute()" title="効果音 ON/OFF" class="w-8 h-8 rounded-full bg-slate-800 border border-white/20 flex items-center justify-center text-sm hover:border-cyan-400 transition">
-          🔊
-        </button>
-
-        <button id="reset-btn" onclick="openResetModal()" title="データ初期化" class="px-2.5 h-8 rounded-full bg-slate-900 border border-rose-500/40 text-rose-300 text-[11px] font-black hover:bg-rose-950/70 transition whitespace-nowrap">
-          リセット
-        </button>
-      </div>
-    </div>
-
-    <!-- ナビゲーションタブ -->
-    <nav class="max-w-6xl mx-auto px-3 sm:px-6 pb-2.5 grid grid-cols-4 gap-1.5 sm:gap-2">
-      <button id="tab-btn-gacha" onclick="switchTab('gacha')" class="tab-active py-2 rounded-xl border border-white/15 bg-slate-900/70 text-[11px] sm:text-sm font-black text-slate-300 transition flex items-center justify-center gap-1">
-        <span>✨</span> <span>開封</span>
-      </button>
-      <button id="tab-btn-collection" onclick="switchTab('collection')" class="py-2 rounded-xl border border-white/15 bg-slate-900/70 text-[11px] sm:text-sm font-black text-slate-300 transition flex items-center justify-center gap-1">
-        <span>📖</span> <span>図鑑</span>
-        <span id="tab-comp-badge" class="hidden md:inline text-[10px] bg-white/10 px-1.5 py-0.5 rounded-full">0/18</span>
-      </button>
-      <button id="tab-btn-battle" onclick="switchTab('battle')" class="py-2 rounded-xl border border-white/15 bg-slate-900/70 text-[11px] sm:text-sm font-black text-slate-300 transition flex items-center justify-center gap-1">
-        <span>⚔️</span> <span>バトル</span>
-      </button>
-      <button id="tab-btn-trade" onclick="switchTab('trade')" class="py-2 rounded-xl border border-white/15 bg-slate-900/70 text-[11px] sm:text-sm font-black text-slate-300 transition flex items-center justify-center gap-1">
-        <span>🤝</span> <span>トレード</span>
-      </button>
-    </nav>
-  </header>
-
-  <!-- メインコンテンツ -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5">
-
-    <!-- =====================================
-         1. パック開封（ガチャ）タブ
-         ===================================== -->
-    <section id="view-gacha" class="anim-pop-in">
-      <!-- 排出確率バナー -->
-      <div class="mb-5 bg-slate-900/75 border border-cyan-400/30 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-pop text-base sm:text-lg text-white flex items-center gap-2">
-            <span>🔥</span> 第1弾「KINTAMA 深淵パック」
-          </h2>
-          <p class="text-xs text-slate-300 mt-0.5">10連パックなら <span class="text-yellow-300 font-black">500P</span> で超お得に引ける！</p>
-        </div>
-        <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
-          <span class="px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 border border-slate-400/40">N 55%</span>
-          <span class="px-2 py-0.5 rounded-full bg-blue-900/80 text-blue-200 border border-blue-400/50">R 30%</span>
-          <span class="px-2 py-0.5 rounded-full bg-purple-900/80 text-purple-200 border border-yellow-400/60">SR 12%</span>
-          <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-600 via-yellow-500 to-cyan-500 text-slate-950 font-black">UR 3%</span>
-        </div>
-      </div>
-
-      <!-- パック待機エリア -->
-      <div id="gacha-stage" class="flex flex-col items-center justify-center py-6 sm:py-8">
-        <div id="pack-container" onclick="openGacha(1)" class="pack-visual flex flex-col items-center justify-between p-5 select-none">
-          <div class="relative z-10 w-full flex justify-between items-center text-[10px] font-cyber font-black text-cyan-300">
-            <span>VOL.01</span>
-            <span class="bg-pink-500/80 text-white px-2 py-0.5 rounded-full">KINTAMA</span>
-          </div>
-          <div class="relative z-10 text-center">
-            <div class="text-6xl mb-2 drop-shadow-[0_0_16px_rgba(255,215,0,0.85)]">🤡</div>
-            <div class="font-cyber font-black text-xl text-white tracking-wider drop-shadow-[0_0_10px_#ff2a85]">
-              KINTAMA<br>TRADE CARD
-            </div>
-            <div class="mt-2 text-[11px] text-yellow-300 font-bold bg-black/40 px-3 py-1 rounded-full border border-yellow-400/40">
-              タップして1パック開封！
-            </div>
-          </div>
-          <div class="relative z-10 text-[10px] text-slate-300 font-bold tracking-widest">
-            ★ UR出現率 3% ★
-          </div>
-        </div>
-
-        <!-- ガチャボタン -->
-        <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <button onclick="openGacha(1)" class="neon-btn-cyan font-black px-5 sm:px-6 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-2">
-            <span>1パック開封</span>
-            <span class="bg-black/20 px-2 py-0.5 rounded-full text-xs">90P</span>
-          </button>
-          <button onclick="openGacha(5)" class="neon-btn-pink text-white font-black px-5 sm:px-6 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-2">
-            <span>5連パック</span>
-            <span class="bg-black/25 px-2 py-0.5 rounded-full text-xs text-yellow-200">400P</span>
-          </button>
-          <button onclick="openGacha(10)" class="neon-btn-gold font-black px-6 sm:px-7 py-3 rounded-2xl text-sm sm:text-base flex items-center gap-2">
-            <span>🔥 10連パック！</span>
-            <span class="bg-black/20 px-2 py-0.5 rounded-full text-xs">500P 爆安</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 開封結果エリア -->
-      <div id="gacha-result-area" class="hidden flex-col items-center">
-        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4">
-          <p id="gacha-result-hint" class="text-sm font-bold text-cyan-300">
-            カードをクリックしてめくろう！
-          </p>
-          <div class="flex gap-2">
-            <button id="reveal-all-btn" onclick="revealAllCards()" class="neon-btn-gold text-xs font-black px-4 py-2 rounded-xl">
-              すべてめくる
-            </button>
-            <button onclick="resetGachaStage()" class="bg-slate-800 hover:bg-slate-700 border border-white/20 text-white text-xs font-black px-4 py-2 rounded-xl transition">
-              もう1回引く
-            </button>
-          </div>
-        </div>
-        <div id="gacha-cards-grid" class="w-full flex flex-wrap justify-center gap-3 sm:gap-4 py-2"></div>
-      </div>
-    </section>
-
-    <!-- =====================================
-         2. カード図鑑（コレクション）タブ
-         ===================================== -->
-    <section id="view-collection" class="hidden anim-pop-in">
-      <div class="bg-slate-900/80 border border-purple-400/30 rounded-2xl p-4 mb-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <div>
-            <h2 class="font-pop text-base sm:text-lg text-white">📖 カード図鑑（全18種）</h2>
-            <p class="text-xs text-slate-300">カードをクリックすると拡大して3Dホログラム演出が見られます</p>
-          </div>
-          <div class="text-right">
-            <span class="text-xs text-slate-400 font-bold">コンプリート率</span>
-            <div class="font-cyber text-xl font-black text-cyan-300">
-              <span id="comp-count">0</span> / <span id="comp-total">18</span>
-              <span id="comp-percent" class="text-sm text-yellow-300 ml-1">(0%)</span>
-            </div>
-          </div>
-        </div>
-        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-white/10">
-          <div id="comp-bar" class="h-full bg-gradient-to-r from-[#ff2a85] via-[#ffd700] to-[#00f0ff] transition-all duration-500" style="width: 0%"></div>
-        </div>
-
-        <div class="mt-4 flex flex-wrap gap-2">
-          <button onclick="setCollectionFilter('ALL')" data-filter="ALL" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black border border-cyan-400 bg-cyan-500/20 text-white transition">ALL</button>
-          <button onclick="setCollectionFilter('N')" data-filter="N" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black border border-white/15 bg-slate-800 text-slate-300 transition">N</button>
-          <button onclick="setCollectionFilter('R')" data-filter="R" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black border border-white/15 bg-slate-800 text-blue-300 transition">R</button>
-          <button onclick="setCollectionFilter('SR')" data-filter="SR" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black border border-white/15 bg-slate-800 text-purple-300 transition">SR</button>
-          <button onclick="setCollectionFilter('UR')" data-filter="UR" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black border border-white/15 bg-slate-800 text-yellow-300 transition">UR</button>
-          <button onclick="setCollectionFilter('OWNED')" data-filter="OWNED" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-black border border-white/15 bg-slate-800 text-emerald-300 transition">所持のみ</button>
-        </div>
-      </div>
-
-      <div id="collection-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
-    </section>
-
-    <!-- =====================================
-         3. バトルタブ
-         ===================================== -->
-    <section id="view-battle" class="hidden anim-pop-in">
-      <!-- 編成フェーズ -->
-      <div id="battle-setup">
-        <div class="bg-slate-900/80 border border-pink-400/30 rounded-2xl p-4 mb-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="font-pop text-base sm:text-lg text-white">⚔️ チーム編成（3枚選択）</h2>
-              <p class="text-xs text-slate-300 mt-0.5">勝利すると報酬 <span class="text-yellow-300 font-black">+150P</span>！敗北でも参加賞 <span class="text-cyan-300 font-bold">+30P</span></p>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="autoSelectTeam()" class="bg-slate-800 hover:bg-slate-700 border border-cyan-400/50 text-cyan-300 text-xs font-black px-3.5 py-2 rounded-xl transition">
-                🎲 自動編成
-              </button>
-              <button id="start-battle-btn" onclick="startBattle()" disabled class="neon-btn-pink disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-black px-5 py-2 rounded-xl">
-                バトル開始！
-              </button>
-            </div>
-          </div>
-
-          <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto">
-            <div id="slot-0" class="h-24 sm:h-28 rounded-xl border-2 border-dashed border-white/25 bg-black/30 flex items-center justify-center text-xs text-slate-400 font-bold">1枚目</div>
-            <div id="slot-1" class="h-24 sm:h-28 rounded-xl border-2 border-dashed border-white/25 bg-black/30 flex items-center justify-center text-xs text-slate-400 font-bold">2枚目</div>
-            <div id="slot-2" class="h-24 sm:h-28 rounded-xl border-2 border-dashed border-white/25 bg-black/30 flex items-center justify-center text-xs text-slate-400 font-bold">3枚目</div>
-          </div>
-        </div>
-
-        <div id="battle-no-cards" class="hidden text-center py-12 bg-slate-900/60 rounded-2xl border border-white/10">
-          <div class="text-5xl mb-3">📦</div>
-          <p class="font-bold text-slate-200 mb-3">所持カードが3枚以上必要です！</p>
-          <button onclick="switchTab('gacha')" class="neon-btn-cyan px-5 py-2.5 rounded-xl font-black text-sm">パックを開けに行く</button>
-        </div>
-
-        <div id="battle-pool-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
-      </div>
-
-      <!-- 対戦フィールド -->
-      <div id="battle-arena" class="hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <!-- 左：フィールド -->
-          <div class="lg:col-span-8 bg-slate-900/85 border border-cyan-400/30 rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 relative overflow-hidden">
-            
-            <!-- CPUエリア -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-rose-950/35 border border-rose-500/30 rounded-2xl p-3">
-              <div class="w-full sm:w-56">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-black text-rose-300">CPU チーム</span>
-                  <div id="cpu-dots" class="flex gap-1"></div>
-                </div>
-                <div id="cpu-name" class="font-bold text-white text-sm truncate">-</div>
-                <div class="flex items-center gap-2 mt-1">
-                  <span class="text-[10px] font-cyber text-rose-300">HP</span>
-                  <div class="flex-1 h-3 bg-slate-950 rounded-full overflow-hidden border border-white/10">
-                    <div id="cpu-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-orange-400 transition-all duration-300" style="width:100%"></div>
-                  </div>
-                  <span id="cpu-hp-text" class="text-[11px] font-cyber font-bold text-white w-14 text-right">0/0</span>
-                </div>
-              </div>
-              <div id="cpu-card-spot" class="relative w-36 sm:w-40 shrink-0"></div>
-            </div>
-
-            <!-- VSバッジ -->
-            <div class="flex items-center justify-center my-0.5">
-              <div class="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-              <span class="mx-3 font-cyber font-black text-xs px-3 py-1 rounded-full bg-black/60 border border-yellow-400/50 text-yellow-300">
-                TURN <span id="battle-turn">1</span>
-              </span>
-              <div class="h-px flex-1 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
-            </div>
-
-            <!-- プレイヤーエリア -->
-            <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 bg-cyan-950/35 border border-cyan-500/30 rounded-2xl p-3">
-              <div id="player-card-spot" class="relative w-36 sm:w-40 shrink-0"></div>
-              <div class="w-full sm:w-60">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs font-black text-cyan-300">あなた</span>
-                  <div id="player-dots" class="flex gap-1"></div>
-                </div>
-                <div id="player-name" class="font-bold text-white text-sm truncate">-</div>
-                <!-- HP -->
-                <div class="flex items-center gap-2 mt-1">
-                  <span class="text-[10px] font-cyber text-emerald-300">HP</span>
-                  <div class="flex-1 h-3 bg-slate-950 rounded-full overflow-hidden border border-white/10">
-                    <div id="player-hp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-300" style="width:100%"></div>
-                  </div>
-                  <span id="player-hp-text" class="text-[11px] font-cyber font-bold text-white w-14 text-right">0/0</span>
-                </div>
-                <!-- MP -->
-                <div class="flex items-center gap-2 mt-1.5">
-                  <span class="text-[10px] font-cyber text-yellow-300">MP</span>
-                  <div class="flex-1 h-2.5 bg-slate-950 rounded-full overflow-hidden border border-white/10">
-                    <div id="player-mp-bar" class="h-full bg-gradient-to-r from-yellow-400 to-pink-500 transition-all duration-300" style="width:50%"></div>
-                  </div>
-                  <span id="player-mp-text" class="text-[11px] font-cyber font-bold text-yellow-200 w-14 text-right">2/4</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- コマンドボタン＋直下のサブ説明ボックス -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 items-start">
-              <!-- 通常攻撃 -->
-              <div class="flex flex-col gap-1.5">
-                <button id="cmd-attack" onclick="playerAction('attack')" class="neon-btn-cyan w-full py-3 px-4 rounded-xl font-black text-sm flex flex-col items-center">
-                  <span>⚡ 通常攻撃</span>
-                  <span class="text-[10px] font-bold opacity-80">MP +1 チャージ</span>
-                </button>
-                <div class="bg-slate-950/80 border border-cyan-400/30 rounded-xl px-2.5 py-2 text-[11px] leading-snug text-cyan-100 min-h-[64px]">
-                  <div class="font-bold text-cyan-300 text-[10px] mb-0.5">効果</div>
-                  <div id="cmd-attack-desc">敵に約0ダメージを与える</div>
-                </div>
-              </div>
-
-              <!-- 必殺スキル -->
-              <div class="flex flex-col gap-1.5">
-                <button id="cmd-skill" onclick="playerAction('skill')" class="neon-btn-pink w-full py-3 px-4 rounded-xl font-black text-sm text-white flex flex-col items-center disabled:opacity-40 disabled:cursor-not-allowed">
-                  <span id="cmd-skill-name">🔥 必殺スキル</span>
-                  <span class="text-[10px] font-bold text-yellow-200">MP 2 消費</span>
-                </button>
-                <div class="bg-slate-950/80 border border-pink-400/35 rounded-xl px-2.5 py-2 text-[11px] leading-snug text-pink-100 min-h-[64px]">
-                  <div class="flex items-center justify-between gap-1 mb-0.5">
-                    <span class="font-bold text-yellow-300 text-[10px]">スキル効果</span>
-                    <span id="cmd-skill-status" class="text-[10px] font-cyber font-bold text-emerald-300">使用可</span>
-                  </div>
-                  <div id="cmd-skill-desc">-</div>
-                </div>
-              </div>
-
-              <!-- 交代 -->
-              <div class="flex flex-col gap-1.5">
-                <button id="cmd-switch" onclick="openSwitchModal()" class="bg-slate-800 hover:bg-slate-700 border border-white/25 w-full py-3 px-4 rounded-xl font-black text-sm text-white flex flex-col items-center transition disabled:opacity-40">
-                  <span>🔄 交代</span>
-                  <span class="text-[10px] text-slate-300">別のカードを出す</span>
-                </button>
-                <div class="bg-slate-950/80 border border-white/20 rounded-xl px-2.5 py-2 text-[11px] leading-snug text-slate-200 min-h-[64px]">
-                  <div class="font-bold text-slate-300 text-[10px] mb-0.5">控えカード</div>
-                  <div id="cmd-switch-desc">交代できるカードがあります</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 右：バトルログ -->
-          <div class="lg:col-span-4 bg-slate-900/85 border border-white/15 rounded-3xl p-4 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <h3 class="font-pop text-sm text-cyan-300">📜 バトルログ</h3>
-              <button onclick="abortBattle()" class="text-[11px] text-slate-400 hover:text-rose-400 font-bold underline">降参する</button>
-            </div>
-            <div id="battle-log" class="flex-1 max-h-64 lg:max-h-[470px] overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================
-         4. トレードタブ（NPC相手）
-         ===================================== -->
-    <section id="view-trade" class="hidden anim-pop-in">
-      <!-- 説明ヘッダー -->
-      <div class="bg-slate-900/80 border border-emerald-400/35 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="font-pop text-base sm:text-lg text-white flex items-center gap-2">
-            <span>🤝</span> NPCミームトレード（最大6枚）
-          </h2>
-          <p class="text-xs text-slate-300 mt-0.5">
-            余ったカードや欲しいレア度をNPCと交換しよう！4桁のトレードコードを入力して成立！
-          </p>
-        </div>
-        <div class="flex items-center gap-2 text-xs font-bold">
-          <span class="px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-emerald-300">
-            選択中: <span id="trade-sel-count" class="font-cyber text-white">0</span> / 6 枚
-          </span>
-          <button onclick="resetTrade()" class="bg-slate-800 hover:bg-slate-700 border border-white/20 text-slate-200 px-3 py-1.5 rounded-xl transition">
-            やり直す
-          </button>
-        </div>
-      </div>
-
-      <!-- ステップ1：自分のカードを選ぶ -->
-      <div id="trade-step-select">
-        <!-- 選択中トレイ -->
-        <div class="bg-slate-900/75 border border-white/15 rounded-2xl p-3 sm:p-4 mb-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="text-xs font-black text-cyan-300">① 手放すカード（1〜6枚）を選択してください</span>
-            <button id="trade-issue-btn" onclick="issueTradeCode()" disabled class="neon-btn-emerald disabled:opacity-40 disabled:cursor-not-allowed font-black text-xs sm:text-sm px-5 py-2 rounded-xl">
-              🔑 トレードコードを発行
-            </button>
-          </div>
-          <div id="trade-selected-tray" class="grid grid-cols-3 sm:grid-cols-6 gap-2 min-h-[82px]"></div>
-        </div>
-
-        <div id="trade-no-cards" class="hidden text-center py-12 bg-slate-900/60 rounded-2xl border border-white/10">
-          <div class="text-5xl mb-3">😢</div>
-          <p class="font-bold text-slate-200 mb-3">トレードできる所持カードがありません！</p>
-          <button onclick="switchTab('gacha')" class="neon-btn-cyan px-5 py-2.5 rounded-xl font-black text-sm">パックを開けに行く</button>
-        </div>
-
-        <!-- 所持カード一覧 -->
-        <div id="trade-pool-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
-      </div>
-
-      <!-- ステップ2：NPC提案＆4桁コード入力 -->
-      <div id="trade-step-confirm" class="hidden">
-        <div class="bg-slate-900/90 border border-emerald-400/50 rounded-3xl p-4 sm:p-6 shadow-2xl">
-          <!-- NPC情報 & コード表示 -->
-          <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-white/10">
-            <div class="flex items-center gap-3">
-              <div id="trade-npc-emoji" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center text-3xl shadow-lg">
-                🕵️
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-emerald-300 tracking-widest">トレード相手</div>
-                <h3 id="trade-npc-name" class="font-pop text-lg text-white">謎のミームコレクター</h3>
-                <p id="trade-npc-msg" class="text-xs text-slate-300">「フフフ…このレートなら交換してもいいぜ」</p>
-              </div>
-            </div>
-
-            <!-- 発行された4桁コード -->
-            <div class="bg-black/60 border-2 border-yellow-400/70 rounded-2xl px-5 py-3 text-center">
-              <div class="text-[10px] font-bold text-yellow-300 tracking-widest">発行されたトレードコード</div>
-              <div id="trade-generated-code" class="font-cyber text-3xl sm:text-4xl font-black tracking-[0.25em] text-white mt-0.5">
-                0000
-              </div>
-            </div>
-          </div>
-
-          <!-- 交換プレビュー -->
-          <div class="grid grid-cols-1 lg:grid-cols-11 gap-4 items-center py-6">
-            <!-- あなたが出す -->
-            <div class="lg:col-span-5 bg-rose-950/25 border border-rose-500/30 rounded-2xl p-3">
-              <div class="text-xs font-black text-rose-300 mb-2 flex justify-between">
-                <span>あなたが出すカード</span>
-                <span id="trade-give-count">0枚</span>
-              </div>
-              <div id="trade-give-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-            </div>
-
-            <!-- 矢印 -->
-            <div class="lg:col-span-1 flex justify-center">
-              <div id="trade-swap-icon" class="w-12 h-12 rounded-full bg-slate-800 border border-cyan-400/50 flex items-center justify-center text-2xl shadow-lg">
-                ⇄
-              </div>
-            </div>
-
-            <!-- NPCが出す -->
-            <div class="lg:col-span-5 bg-emerald-950/25 border border-emerald-500/35 rounded-2xl p-3">
-              <div class="text-xs font-black text-emerald-300 mb-2 flex justify-between">
-                <span>NPCからもらえるカード</span>
-                <span id="trade-get-count">0枚</span>
-              </div>
-              <div id="trade-get-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-            </div>
-          </div>
-
-          <!-- 4桁コード入力＆確定 -->
-          <div class="bg-black/45 border border-white/15 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <div class="text-center sm:text-left">
-              <label for="trade-code-input" class="block text-xs font-black text-cyan-300">
-                ② 確認のため、上の4桁コードを入力してください
-              </label>
-              <span class="text-[11px] text-slate-400">半角数字4桁で入力</span>
-            </div>
-            <input
-              id="trade-code-input"
-              type="text"
-              inputmode="numeric"
-              maxlength="4"
-              placeholder="0000"
-              class="w-36 text-center font-cyber text-2xl font-black tracking-[0.2em] bg-slate-950 border-2 border-cyan-400/60 focus:border-yellow-400 rounded-xl px-3 py-2 text-white outline-none"
-            >
-            <button onclick="confirmTrade()" class="neon-btn-emerald font-black px-6 py-3 rounded-xl text-sm whitespace-nowrap">
-              ✅ トレード成立！
-            </button>
-            <button onclick="resetTrade()" class="bg-slate-800 hover:bg-slate-700 border border-white/20 text-slate-200 font-bold px-4 py-3 rounded-xl text-xs whitespace-nowrap transition">
-              キャンセル
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ステップ3：トレード完了 -->
-      <div id="trade-step-done" class="hidden">
-        <div class="bg-slate-900/90 border border-yellow-400/50 rounded-3xl p-6 text-center">
-          <div class="text-6xl mb-2">🎉</div>
-          <h3 class="font-cyber text-2xl sm:text-3xl font-black text-yellow-300 mb-1">TRADE COMPLETE!</h3>
-          <p class="text-sm text-slate-200 mb-5">トレード成立！新しいカードが図鑑に追加されました。</p>
-          <div id="trade-done-cards" class="flex flex-wrap justify-center gap-3 mb-6"></div>
-          <div class="flex flex-wrap justify-center gap-3">
-            <button onclick="resetTrade()" class="neon-btn-emerald font-black px-6 py-2.5 rounded-xl text-sm">もう一度トレードする</button>
-            <button onclick="switchTab('collection')" class="neon-btn-cyan font-black px-6 py-2.5 rounded-xl text-sm">図鑑で見る</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- =====================================
-       モーダル：カード拡大（3Dチルト＆ホログラム）
-       ===================================== -->
-  <div id="card-modal" onclick="if(event.target===this) closeCardModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="flex flex-col items-center max-w-sm w-full anim-pop-in">
-      <div class="w-full flex justify-end mb-2">
-        <button onclick="closeCardModal()" class="w-9 h-9 rounded-full bg-slate-800 border border-white/25 text-white font-black hover:bg-rose-600 transition">✕</button>
-      </div>
-      <div id="modal-card-container" class="card-scene w-72 sm:w-80"></div>
-      <p class="text-xs text-cyan-200 mt-3 font-bold">カードの上でマウス／指を動かすと輝きます ✨</p>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo"></div>
+    <div>
+      <div class="title">KINTAMA TRADE CARD</div>
+      <div class="subtitle">オリジナルミームトレカ＆バトル</div>
     </div>
   </div>
 
-  <!-- =====================================
-       モーダル：バトル交代選択
-       ===================================== -->
-  <div id="switch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-cyan-400/50 rounded-2xl p-5 max-w-md w-full anim-pop-in">
-      <h3 class="font-pop text-base text-white mb-3">🔄 交代するカードを選択</h3>
-      <div id="switch-options" class="grid grid-cols-2 gap-3 mb-4"></div>
-      <button onclick="closeSwitchModal()" class="w-full py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs hover:bg-slate-700">キャンセル</button>
-    </div>
+  <div class="topbar">
+    <div class="point-pill">💎 <span id="pointDisplay">600 P</span></div>
+    <button class="bonus-btn" type="button" onclick="claimBonus()">+600P ボーナス</button>
+    <button class="reset-btn" type="button" onclick="openResetModal()">リセット</button>
   </div>
 
-  <!-- =====================================
-       モーダル：バトル結果
-       ===================================== -->
-  <div id="result-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-yellow-400/50 rounded-3xl p-6 max-w-sm w-full text-center anim-pop-in shadow-2xl">
-      <div id="result-emoji" class="text-6xl mb-2">🏆</div>
-      <h3 id="result-title" class="font-cyber text-3xl font-black text-yellow-300 mb-1">VICTORY!</h3>
-      <p id="result-sub" class="text-sm text-slate-200 mb-4">見事ミーム軍団を撃破した！</p>
-      <div class="bg-black/50 border border-yellow-400/40 rounded-2xl py-3 px-4 mb-5">
-        <span class="text-xs text-slate-400 font-bold">獲得報酬</span>
-        <div id="result-reward" class="font-cyber text-2xl font-black text-yellow-300">+150 P</div>
-      </div>
-      <div class="flex gap-2">
-        <button onclick="closeResultModal('gacha')" class="neon-btn-cyan flex-1 py-2.5 rounded-xl font-black text-xs">パックを引く</button>
-        <button onclick="closeResultModal('battle')" class="neon-btn-pink flex-1 py-2.5 rounded-xl font-black text-xs text-white">もう1戦！</button>
+  <div class="tabs">
+    <button id="btn-gacha" class="tab-btn active" type="button" onclick="switchTab('gacha')">✨ 開封</button>
+    <button id="btn-collection" class="tab-btn" type="button" onclick="switchTab('collection')">図鑑</button>
+    <button id="btn-battle" class="tab-btn" type="button" onclick="switchTab('battle')">⚔ バトル</button>
+    <button id="btn-trade" class="tab-btn" type="button" onclick="switchTab('trade')">🤝 トレード</button>
+  </div>
+
+  <section id="tab-gacha">
+    <div class="panel">
+      <div class="banner-title">🔥 第1弾「KINTAMA 深淵パック」</div>
+      <div class="banner-sub">10連パックなら 500 P で超お得に引ける！</div>
+      <div class="rates">
+        <span class="rate">N 55%</span>
+        <span class="rate">R 30%</span>
+        <span class="rate">SR 12%</span>
+        <span class="rate">UR 3%</span>
       </div>
     </div>
-  </div>
 
-  <!-- =====================================
-       モーダル：データ初期化確認
-       ===================================== -->
-  <div id="reset-modal" onclick="if(event.target===this) closeResetModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="bg-slate-900 border border-rose-500/50 rounded-3xl p-6 max-w-sm w-full text-center anim-pop-in shadow-2xl">
-      <div class="text-5xl mb-2">⚠️</div>
-      <h3 class="font-pop text-lg text-white mb-1">データをリセットしますか？</h3>
-      <p class="text-xs text-slate-300 mb-5 leading-relaxed">
-        所持ポイント（600Pへ戻る）・カード図鑑・デイリーボーナス受取履歴がすべて初期化されます。
-      </p>
-      <div class="flex gap-2">
-        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/20 text-slate-200 font-black text-xs transition">
-          キャンセル
-        </button>
-        <button onclick="executeResetData()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-500 text-white font-black text-xs shadow-lg shadow-rose-500/30 transition">
-          リセット実行
-        </button>
+    <div class="card-box" onclick="openGacha(1)">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+        <span>VOL.01</span><span>KINTAMA</span>
       </div>
+      <div class="emoji" id="cardEmoji">🤡</div>
+      <div>
+        <div id="cardName" style="font-size:18px;font-weight:900;">KINTAMA TRADE CARD</div>
+        <div id="cardSub" style="font-size:12px;color:#e2e8f0;margin-top:4px;">タップして1パック開封！</div>
+      </div>
+      <div style="font-size:12px;color:#fde047;">★ UR出現率 3% ★</div>
     </div>
-  </div>
 
-  <!-- トースト通知 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 transition-all duration-300">
-    <div id="toast-text" class="bg-slate-900/95 border border-cyan-400 text-white text-xs sm:text-sm font-black px-5 py-2.5 rounded-full shadow-lg shadow-cyan-500/30 whitespace-nowrap"></div>
-  </div>
-
-  <script>
-    /* =====================================================================
-       1. カードデータ定義（全18種）
-       ===================================================================== */
-    const CARDS = [
-      // N (6枚)
-      { id: 'c01', name: '月曜日の社畜スライム', rarity: 'N', emoji: '🫠', bg: 'from-slate-600 to-slate-800', hp: 85, atk: 22, skill: '有給申請', skillDesc: '心が少し軽くなる強攻撃', flavor: '「あー、もう火曜になってくれ…」' },
-      { id: 'c02', name: 'Wi-Fi 1本マン', rarity: 'N', emoji: '📶', bg: 'from-zinc-600 to-slate-800', hp: 78, atk: 25, skill: '再接続アタック', skillDesc: 'ラグの隙に殴りつける', flavor: '大事な場面でだけクルクル回る。' },
-      { id: 'c03', name: '角に小指ぶつけ太郎', rarity: 'N', emoji: '🦶', bg: 'from-stone-600 to-zinc-800', hp: 72, atk: 28, skill: '無言の悶絶', skillDesc: '痛みを相手にそのまま転嫁', flavor: '声にならない叫びが宇宙に響く。' },
-      { id: 'c04', name: '充電あと3%の勇者', rarity: 'N', emoji: '🪫', bg: 'from-slate-700 to-red-900', hp: 70, atk: 29, skill: '省電力モード', skillDesc: '画面を暗くして執念の一撃', flavor: 'なぜか最後の1%だけは異常に粘る。' },
-      { id: 'c05', name: '深夜のカップ麺', rarity: 'N', emoji: '🍜', bg: 'from-amber-800 to-stone-800', hp: 92, atk: 20, skill: '背徳の汁飲み', skillDesc: '旨味と塩分で強打＋回復', flavor: '2時過ぎの3分間は永遠に感じる。' },
-      { id: 'c06', name: '冷蔵庫開けて忘れる猫', rarity: 'N', emoji: '🐱', bg: 'from-slate-600 to-cyan-950', hp: 82, atk: 23, skill: '虚無の開閉', skillDesc: '冷気で相手を困惑させる', flavor: '開けた瞬間、目的が蒸発する。' },
-
-      // R (5枚)
-      { id: 'c07', name: '既読スルーの化身', rarity: 'R', emoji: '👻', bg: 'from-blue-600 to-indigo-900', hp: 105, atk: 34, skill: '返信は来年', skillDesc: '冷たい沈黙で精神を削る', flavor: '「了解！」の一言すら打つのが重い。' },
-      { id: 'c08', name: '定時ダッシュ忍者', rarity: 'R', emoji: '🥷', bg: 'from-sky-600 to-blue-950', hp: 98, atk: 38, skill: 'PC即シャットダウン', skillDesc: '残業の気配を断ち切る一撃', flavor: '18:00:01にはもう駅のホームにいる。' },
-      { id: 'c09', name: 'ブラウザタブ100個魔人', rarity: 'R', emoji: '🌐', bg: 'from-cyan-600 to-slate-900', hp: 112, atk: 33, skill: 'メモリ爆食', skillDesc: '重いタブで相手をフリーズ', flavor: '「あとで読む」が3年溜まっている。' },
-      { id: 'c10', name: 'パスワード忘却の騎士', rarity: 'R', emoji: '🔐', bg: 'from-indigo-600 to-blue-950', hp: 108, atk: 35, skill: '再設定ループ', skillDesc: '昨日と同じパスは使えない', flavor: '大文字と記号を要求されて発狂寸前。' },
-      { id: 'c11', name: '通知バッジ999+', rarity: 'R', emoji: '🔔', bg: 'from-blue-500 to-rose-900', hp: 100, atk: 36, skill: '無限ピコン', skillDesc: '集中力を破壊する連撃', flavor: '赤い丸を消す気力はもう残っていない。' },
-
-      // SR (4枚)
-      { id: 'c12', name: '爆睡ドヤ顔柴犬', rarity: 'SR', emoji: '🐕', bg: 'from-purple-600 via-fuchsia-700 to-amber-600', hp: 138, atk: 46, skill: '圧倒的モフモフ', skillDesc: '敵の戦意を奪う黄金の一撃', flavor: 'どんな危機でも絶対に起きない。' },
-      { id: 'c13', name: '全自動ツッコミAI', rarity: 'SR', emoji: '🤖', bg: 'from-violet-600 via-indigo-700 to-cyan-600', hp: 128, atk: 50, skill: 'なんでやねんレーザー', skillDesc: '光速の正論で粉砕する', flavor: '「ボケの渋滞が起きています」' },
-      { id: 'c14', name: '課金爆死の覇王', rarity: 'SR', emoji: '💸', bg: 'from-pink-600 via-purple-800 to-yellow-600', hp: 132, atk: 49, skill: '天井到達インパクト', skillDesc: '財布の怒りをそのまま解放', flavor: '「次で出るから実質無料」' },
-      { id: 'c15', name: '真夜中のハイテンション', rarity: 'SR', emoji: '🤪', bg: 'from-fuchsia-600 via-rose-600 to-orange-500', hp: 124, atk: 53, skill: '謎の片付け衝動', skillDesc: 'AM3時に暴走する猛攻', flavor: '明日の自分が絶対に後悔する。' },
-
-      // UR (3枚)
-      { id: 'c16', name: 'ネットの深淵ドラゴン', rarity: 'UR', emoji: '🐉', bg: 'from-pink-600 via-yellow-500 to-cyan-500', hp: 170, atk: 64, skill: '黒歴史リバイバル', skillDesc: '中学時代の投稿を召喚する禁断技', flavor: '見られたら即アカウント削除級の威力。' },
-      { id: 'c17', name: '全知全能の草w神', rarity: 'UR', emoji: '🌿', bg: 'from-emerald-400 via-cyan-400 to-purple-600', hp: 162, atk: 68, skill: '大草原ビッグバン', skillDesc: 'すべてを「草」で包み込む神技', flavor: '宇宙の始まりは「w」だったという。' },
-      { id: 'c18', name: '奇跡の虹色パリピ蛙', rarity: 'UR', emoji: '🐸', bg: 'from-rose-500 via-amber-400 to-sky-400', hp: 166, atk: 66, skill: '究極バイブス波動', skillDesc: 'テンション最大で全宇宙を揺らす', flavor: '現れるだけでBGMが爆音になる。' },
-    ];
-
-    const RARITY_STYLES = {
-      N:  { badge: 'bg-slate-600 text-white', label: 'N' },
-      R:  { badge: 'bg-sky-500 text-slate-950', label: 'R' },
-      SR: { badge: 'bg-gradient-to-r from-yellow-300 to-fuchsia-400 text-slate-950', label: 'SR' },
-      UR: { badge: 'bg-gradient-to-r from-pink-400 via-yellow-300 to-cyan-300 text-slate-950', label: 'UR' },
-    };
-
-    const TRADE_NPCS = [
-      { name: '謎のミームコレクター', emoji: '🕵️', msg: '「フフフ…このレートなら交換してもいいぜ」' },
-      { name: '闇のカード屋・ゲス山', emoji: '🕶️', msg: '「へっへっへ、お兄さんいいカード持ってるねぇ」' },
-      { name: '草生やし仙人', emoji: '🧙', msg: '「おお、良きカードじゃ。わしの秘蔵品と替えよう」' },
-      { name: '深夜テンションの兄ちゃん', emoji: '🤪', msg: '「うおおおトレードしようぜ！コード入れてくれ！」' },
-    ];
-
-    /* =====================================================================
-       2. 状態管理 & localStorage
-       ===================================================================== */
-    const STORAGE_KEY = 'kintama_trade_card_v1';
-    let state = {
-      coins: 600,
-      owned: {}, // { cardId: count }
-      lastBonusDate: '', // 'YYYY-MM-DD'
-      muted: false,
-    };
-
-    function getTodayStr() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state.coins = typeof parsed.coins === 'number' ? parsed.coins : 600;
-          state.owned = parsed.owned && typeof parsed.owned === 'object' ? parsed.owned : {};
-          state.lastBonusDate = typeof parsed.lastBonusDate === 'string' ? parsed.lastBonusDate : '';
-          state.muted = !!parsed.muted;
-        }
-      } catch (e) {
-        console.warn('localStorage load failed', e);
-      }
-      updateHeaderUI();
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage save failed', e);
-      }
-    }
-
-    /* =====================================================================
-       3. Web Audio API 効果音エンジン
-       ===================================================================== */
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-
-    function playTone(freq, duration = 0.12, type = 'sine', vol = 0.12, delay = 0) {
-      if (state.muted) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-      gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
-      gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + delay + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + delay);
-      osc.stop(ctx.currentTime + delay + duration + 0.02);
-    }
-
-    const SE = {
-      click: () => playTone(620, 0.07, 'triangle', 0.08),
-      packRip: () => {
-        playTone(220, 0.15, 'sawtooth', 0.09, 0);
-        playTone(330, 0.15, 'sawtooth', 0.09, 0.1);
-        playTone(520, 0.28, 'triangle', 0.13, 0.2);
-      },
-      flip: () => playTone(880, 0.08, 'sine', 0.09),
-      rare: () => {
-        playTone(523, 0.18, 'triangle', 0.12, 0);
-        playTone(659, 0.18, 'triangle', 0.12, 0.08);
-        playTone(784, 0.3, 'triangle', 0.14, 0.16);
-      },
-      ur: () => {
-        [523, 659, 784, 1046, 1318].forEach((f, i) => {
-          playTone(f, 0.36, 'triangle', 0.14, i * 0.075);
-        });
-      },
-      hit: () => {
-        playTone(150, 0.14, 'square', 0.14, 0);
-        playTone(90, 0.16, 'sawtooth', 0.12, 0.04);
-      },
-      skill: () => {
-        playTone(440, 0.14, 'sawtooth', 0.11, 0);
-        playTone(660, 0.18, 'triangle', 0.13, 0.07);
-        playTone(990, 0.32, 'sine', 0.15, 0.15);
-      },
-      win: () => {
-        [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.25, 'triangle', 0.13, i * 0.11));
-      },
-      lose: () => {
-        [330, 294, 262, 196].forEach((f, i) => playTone(f, 0.28, 'sawtooth', 0.09, i * 0.14));
-      },
-      coin: () => {
-        playTone(988, 0.1, 'sine', 0.1, 0);
-        playTone(1319, 0.2, 'sine', 0.12, 0.08);
-      },
-      trade: () => {
-        playTone(587, 0.12, 'triangle', 0.12, 0);
-        playTone(784, 0.12, 'triangle', 0.12, 0.09);
-        playTone(1046, 0.28, 'triangle', 0.14, 0.18);
-      },
-      error: () => {
-        playTone(180, 0.14, 'square', 0.1, 0);
-        playTone(140, 0.18, 'square', 0.1, 0.1);
-      }
-    };
-
-    function toggleMute() {
-      state.muted = !state.muted;
-      saveState();
-      updateHeaderUI();
-      if (!state.muted) SE.click();
-    }
-
-    /* =====================================================================
-       4. UI共通ヘルパー
-       ===================================================================== */
-    function updateHeaderUI() {
-      document.getElementById('coin-display').textContent = state.coins.toLocaleString();
-      document.getElementById('mute-btn').textContent = state.muted ? '🔇' : '🔊';
-      const ownedTypes = CARDS.filter(c => (state.owned[c.id] || 0) > 0).length;
-      const badge = document.getElementById('tab-comp-badge');
-      if (badge) badge.textContent = `${ownedTypes}/${CARDS.length}`;
-
-      // デイリーボーナスボタン制御
-      const bonusBtn = document.getElementById('bonus-btn');
-      const claimedToday = state.lastBonusDate === getTodayStr();
-      if (claimedToday) {
-        bonusBtn.disabled = true;
-        bonusBtn.textContent = '本日は受取済';
-      } else {
-        bonusBtn.disabled = false;
-        bonusBtn.textContent = '+600P ボーナス';
-      }
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2400);
-    }
-
-    function flashScreen() {
-      const el = document.getElementById('screen-flash');
-      el.classList.remove('flash-active');
-      void el.offsetWidth;
-      el.classList.add('flash-active');
-    }
-
-    function claimBonus() {
-      const today = getTodayStr();
-      if (state.lastBonusDate === today) {
-        SE.error();
-        showToast('本日のボーナスは受取済みです！また明日きてね');
-        return;
-      }
-      state.coins += 600;
-      state.lastBonusDate = today;
-      saveState();
-      updateHeaderUI();
-      SE.coin();
-      showToast('🎁 デイリーボーナス +600P ゲット！');
-    }
-
-    function switchTab(tab) {
-      SE.click();
-      ['gacha', 'collection', 'battle', 'trade'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        document.getElementById(`tab-btn-${t}`).classList.toggle('tab-active', t === tab);
-      });
-      if (tab === 'collection') renderCollection();
-      if (tab === 'battle' && !battleState.active) renderBattleSetup();
-      if (tab === 'trade') renderTradeSelect();
-    }
-
-    /* =====================================================================
-       5. カードHTML生成 & 3Dチルト処理
-       ===================================================================== */
-    function createCardHTML(card, opts = {}) {
-      const { locked = false, count = 0, compact = false, onClick = '' } = opts;
-      const rs = RARITY_STYLES[card.rarity];
-      const pad = compact ? 'p-1.5' : 'p-2.5';
-      const emojiSize = compact ? 'text-4xl py-2' : 'text-5xl sm:text-6xl py-4';
-      const titleSize = compact ? 'text-[10px]' : 'text-xs sm:text-sm';
-
-      return `
-        <div
-          class="tcg-card rarity-${card.rarity} ${locked ? 'card-locked' : ''} w-full cursor-pointer"
-          onmousemove="tiltCard(event, this)"
-          onmouseleave="resetTilt(this)"
-          ${onClick ? `onclick="${onClick}"` : ''}
-        >
-          <div class="tcg-card-inner">
-            <div class="card-holo"></div>
-            <div class="card-sparkle"></div>
-            <div class="card-glare"></div>
-
-            <!-- 上部：レアリティ＆HP -->
-            <div class="relative z-10 flex items-center justify-between px-2 py-1 bg-black/50 border-b border-white/10">
-              <span class="px-1.5 py-0.5 rounded font-cyber font-black text-[10px] ${rs.badge}">${rs.label}</span>
-              ${locked
-                ? `<span class="text-[10px] font-bold text-slate-400">???</span>`
-                : `<span class="text-[10px] font-cyber font-bold text-emerald-300">HP ${card.hp}</span>`
-              }
-            </div>
-
-            <!-- イラスト領域 -->
-            <div class="art-area relative z-10 bg-gradient-to-br ${card.bg} flex items-center justify-center ${emojiSize} border-b border-white/10">
-              <span class="drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]">${card.emoji}</span>
-              ${count > 0 ? `<span class="absolute bottom-1 right-1 bg-black/80 text-yellow-300 font-cyber text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-yellow-400/50">x${count}</span>` : ''}
-            </div>
-
-            <!-- テキスト領域 -->
-            <div class="card-text-area relative z-10 ${pad} flex-1 flex flex-col justify-between bg-[#101326]">
-              <div>
-                <h3 class="font-bold text-white ${titleSize} leading-tight truncate">${locked ? '未所持ミーム' : card.name}</h3>
-                ${!compact ? `<p class="text-[10px] text-slate-300/90 mt-1 line-clamp-2 min-h-[28px]">${locked ? 'パックを開けて解放しよう！' : card.flavor}</p>` : ''}
-              </div>
-              <div class="mt-1.5 pt-1 border-t border-white/10 flex items-center justify-between text-[10px]">
-                <span class="text-rose-300 font-cyber font-bold">ATK ${locked ? '??' : card.atk}</span>
-                ${!compact && !locked ? `<span class="text-cyan-300 font-bold truncate max-w-[90px]">${card.skill}</span>` : ''}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function tiltCard(e, el) {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const px = x / rect.width;
-      const py = y / rect.height;
-      const ry = (px - 0.5) * 24;
-      const rx = (0.5 - py) * 24;
-      el.style.setProperty('--rx', `${rx.toFixed(1)}deg`);
-      el.style.setProperty('--ry', `${ry.toFixed(1)}deg`);
-      el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-      el.style.setProperty('--glare-op', '1');
-    }
-
-    function resetTilt(el) {
-      el.style.setProperty('--rx', '0deg');
-      el.style.setProperty('--ry', '0deg');
-      el.style.setProperty('--glare-op', '0');
-    }
-
-    function openCardModal(cardId) {
-      const card = CARDS.find(c => c.id === cardId);
-      if (!card) return;
-      SE.click();
-      const count = state.owned[cardId] || 0;
-      const box = document.getElementById('modal-card-container');
-      box.innerHTML = createCardHTML(card, { count });
-      const modal = document.getElementById('card-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCardModal() {
-      const modal = document.getElementById('card-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    /* =====================================================================
-       6. パック開封（ガチャ）ロジック
-       ===================================================================== */
-    let currentPulls = [];
-    let isPulling = false;
-
-    function rollCard() {
-      const r = Math.random() * 100;
-      let rarity = 'N';
-      if (r < 3) rarity = 'UR';
-      else if (r < 15) rarity = 'SR';
-      else if (r < 45) rarity = 'R';
-      const pool = CARDS.filter(c => c.rarity === rarity);
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    function openGacha(count) {
-      if (isPulling) return;
-      const cost = count === 1 ? 100 : count === 5 ? 450 : 500;
-      if (state.coins < cost) {
-        SE.error();
-        showToast('ポイント不足！デイリーボーナスかバトルで稼ごう');
-        return;
-      }
-      isPulling = true;
-      state.coins -= cost;
-      currentPulls = [];
-      for (let i = 0; i < count; i++) {
-        const card = rollCard();
-        const isNew = !state.owned[card.id];
-        state.owned[card.id] = (state.owned[card.id] || 0) + 1;
-        currentPulls.push({ card, isNew, flipped: false });
-      }
-      saveState();
-      updateHeaderUI();
-
-      // パック開封アニメ
-      SE.packRip();
-      const packEl = document.getElementById('pack-container');
-      packEl.classList.add('pack-ripping');
-
-      setTimeout(() => {
-        flashScreen();
-        packEl.classList.remove('pack-ripping');
-        document.getElementById('gacha-stage').classList.add('hidden');
-        const resArea = document.getElementById('gacha-result-area');
-        resArea.classList.remove('hidden');
-        resArea.classList.add('flex');
-        renderPullCards();
-        isPulling = false;
-      }, 720);
-    }
-
-    function renderPullCards() {
-      const grid = document.getElementById('gacha-cards-grid');
-      const isTen = currentPulls.length >= 10;
-      const sizeCls = isTen ? 'w-32 sm:w-40 h-52 sm:h-60' : 'w-40 sm:w-48 h-60 sm:h-72';
-      grid.innerHTML = currentPulls.map((item, idx) => {
-        const glowBorder =
-          item.card.rarity === 'UR' ? 'border-yellow-300 shadow-[0_0_26px_rgba(255,215,0,0.85)]' :
-          item.card.rarity === 'SR' ? 'border-fuchsia-400 shadow-[0_0_22px_rgba(192,38,211,0.75)]' :
-          'border-cyan-400';
-
-        return `
-          <div class="flip-wrapper ${sizeCls}" id="pull-card-${idx}" onclick="flipPullCard(${idx})">
-            <div class="flip-inner">
-              <!-- 裏面 -->
-              <div class="flip-face flip-back ${glowBorder}">
-                <div class="text-4xl mb-1">${item.card.rarity === 'UR' ? '🌈' : item.card.rarity === 'SR' ? '✨' : '🃏'}</div>
-                <div class="font-cyber font-black text-xs text-cyan-300">TAP!</div>
-                ${item.card.rarity === 'UR' ? `<span class="mt-1 text-[10px] font-black text-yellow-300 animate-pulse">超激熱!!</span>` : ''}
-                ${item.card.rarity === 'SR' ? `<span class="mt-1 text-[10px] font-black text-pink-300">激熱!</span>` : ''}
-              </div>
-              <!-- 表面 -->
-              <div class="flip-face flip-front card-scene relative">
-                ${item.isNew ? `<span class="absolute -top-2 -left-2 z-30 bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">NEW!</span>` : ''}
-                ${createCardHTML(item.card, { compact: isTen })}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function flipPullCard(idx) {
-      const item = currentPulls[idx];
-      if (!item || item.flipped) return;
-      item.flipped = true;
-      const el = document.getElementById(`pull-card-${idx}`);
-      if (el) el.classList.add('flipped');
-
-      if (item.card.rarity === 'UR') {
-        SE.ur();
-        flashScreen();
-        showToast(`🌈 神引き！UR「${item.card.name}」GET！`);
-      } else if (item.card.rarity === 'SR') {
-        SE.rare();
-        showToast(`🌟 SR「${item.card.name}」GET！`);
-      } else {
-        SE.flip();
-      }
-      checkAllRevealed();
-    }
-
-    function revealAllCards() {
-      let hasUR = false, hasSR = false;
-      currentPulls.forEach((item, idx) => {
-        if (!item.flipped) {
-          item.flipped = true;
-          const el = document.getElementById(`pull-card-${idx}`);
-          if (el) el.classList.add('flipped');
-          if (item.card.rarity === 'UR') hasUR = true;
-          if (item.card.rarity === 'SR') hasSR = true;
-        }
-      });
-      if (hasUR) { SE.ur(); flashScreen(); }
-      else if (hasSR) SE.rare();
-      else SE.flip();
-      checkAllRevealed();
-    }
-
-    function checkAllRevealed() {
-      const done = currentPulls.every(p => p.flipped);
-      document.getElementById('reveal-all-btn').classList.toggle('hidden', done);
-      document.getElementById('gacha-result-hint').textContent = done
-        ? '図鑑に自動保存されました！カードにカーソルを当てて輝かせてね'
-        : 'カードをクリックしてめくろう！';
-    }
-
-    function resetGachaStage() {
-      SE.click();
-      document.getElementById('gacha-result-area').classList.add('hidden');
-      document.getElementById('gacha-result-area').classList.remove('flex');
-      document.getElementById('gacha-stage').classList.remove('hidden');
-      document.getElementById('reveal-all-btn').classList.remove('hidden');
-    }
-
-    /* =====================================================================
-       7. カード図鑑ロジック
-       ===================================================================== */
-    let collectionFilter = 'ALL';
-
-    function setCollectionFilter(f) {
-      SE.click();
-      collectionFilter = f;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const active = btn.dataset.filter === f;
-        btn.classList.toggle('border-cyan-400', active);
-        btn.classList.toggle('bg-cyan-500/20', active);
-        btn.classList.toggle('text-white', active);
-      });
-      renderCollection();
-    }
-
-    function renderCollection() {
-      const ownedCount = CARDS.filter(c => (state.owned[c.id] || 0) > 0).length;
-      const pct = Math.round((ownedCount / CARDS.length) * 100);
-      document.getElementById('comp-count').textContent = ownedCount;
-      document.getElementById('comp-total').textContent = CARDS.length;
-      document.getElementById('comp-percent').textContent = `(${pct}%)`;
-      document.getElementById('comp-bar').style.width = `${pct}%`;
-
-      const filtered = CARDS.filter(c => {
-        if (collectionFilter === 'ALL') return true;
-        if (collectionFilter === 'OWNED') return (state.owned[c.id] || 0) > 0;
-        return c.rarity === collectionFilter;
-      });
-
-      const grid = document.getElementById('collection-grid');
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-bold">該当するカードがありません</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(card => {
-        const count = state.owned[card.id] || 0;
-        const locked = count === 0;
-        return `<div class="card-scene">${createCardHTML(card, {
-          locked,
-          count,
-          onClick: locked ? `showToast('未所持カードです。パックからゲットしよう！')` : `openCardModal('${card.id}')`
-        })}</div>`;
-      }).join('');
-    }
-
-    /* =====================================================================
-       8. バトルロジック
-       ===================================================================== */
-    let selectedTeamIds = [];
-    let battleState = {
-      active: false,
-      busy: false,
-      turn: 1,
-      playerTeam: [],
-      cpuTeam: [],
-      pIdx: 0,
-      cIdx: 0,
-      mp: 2,
-      maxMp: 4,
-    };
-
-    function renderBattleSetup() {
-      document.getElementById('battle-setup').classList.remove('hidden');
-      document.getElementById('battle-arena').classList.add('hidden');
-
-      const ownedCards = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
-      const noCardsEl = document.getElementById('battle-no-cards');
-      const poolGrid = document.getElementById('battle-pool-grid');
-
-      if (ownedCards.length < 3) {
-        noCardsEl.classList.remove('hidden');
-        poolGrid.innerHTML = '';
-        return;
-      }
-      noCardsEl.classList.add('hidden');
-
-      selectedTeamIds = selectedTeamIds.filter(id => (state.owned[id] || 0) > 0);
-      updateTeamSlots();
-
-      poolGrid.innerHTML = ownedCards.map(card => {
-        const isSel = selectedTeamIds.includes(card.id);
-        return `
-          <div class="relative rounded-2xl transition ${isSel ? 'ring-4 ring-cyan-400 scale-[0.98]' : 'opacity-90 hover:opacity-100'}" onclick="toggleTeamCard('${card.id}')">
-            ${isSel ? `<div class="absolute -top-2 -right-2 z-30 w-7 h-7 rounded-full bg-cyan-400 text-slate-950 font-black flex items-center justify-center shadow text-xs">${selectedTeamIds.indexOf(card.id) + 1}</div>` : ''}
-            ${createCardHTML(card, { compact: true, count: state.owned[card.id] })}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleTeamCard(id) {
-      SE.click();
-      const idx = selectedTeamIds.indexOf(id);
-      if (idx >= 0) selectedTeamIds.splice(idx, 1);
-      else if (selectedTeamIds.length < 3) selectedTeamIds.push(id);
-      else showToast('チームは3枚までです！');
-      renderBattleSetup();
-    }
-
-    function autoSelectTeam() {
-      const ownedCards = CARDS.filter(c => (state.owned[c.id] || 0) > 0);
-      if (ownedCards.length < 3) {
-        showToast('所持カードが3枚以上必要です！');
-        return;
-      }
-      SE.click();
-      const rank = { UR: 4, SR: 3, R: 2, N: 1 };
-      const sorted = [...ownedCards].sort((a, b) => (rank[b.rarity] - rank[a.rarity]) || (b.atk - a.atk));
-      selectedTeamIds = sorted.slice(0, 3).map(c => c.id);
-      renderBattleSetup();
-    }
-
-    function updateTeamSlots() {
-      for (let i = 0; i < 3; i++) {
-        const slot = document.getElementById(`slot-${i}`);
-        const card = CARDS.find(c => c.id === selectedTeamIds[i]);
-        if (card) {
-          slot.className = 'h-24 sm:h-28 rounded-xl border-2 border-cyan-400 bg-gradient-to-br ' + card.bg + ' flex flex-col items-center justify-center p-1 cursor-pointer';
-          slot.onclick = () => toggleTeamCard(card.id);
-          slot.innerHTML = `<span class="text-3xl">${card.emoji}</span><span class="text-[10px] font-black text-white truncate max-w-full">${card.name}</span><span class="text-[9px] text-cyan-200 font-cyber">HP${card.hp} / ATK${card.atk}</span>`;
-        } else {
-          slot.className = 'h-24 sm:h-28 rounded-xl border-2 border-dashed border-white/25 bg-black/30 flex items-center justify-center text-xs text-slate-400 font-bold';
-          slot.onclick = null;
-          slot.innerHTML = `${i + 1}枚目`;
-        }
-      }
-      document.getElementById('start-battle-btn').disabled = selectedTeamIds.length !== 3;
-    }
-
-    function makeFighter(card) {
-      return { ...card, curHp: card.hp, maxHp: card.hp };
-    }
-
-    function startBattle() {
-      if (selectedTeamIds.length !== 3) return;
-      SE.click();
-      const shuffled = [...CARDS].sort(() => Math.random() - 0.5);
-      battleState = {
-        active: true,
-        busy: false,
-        turn: 1,
-        playerTeam: selectedTeamIds.map(id => makeFighter(CARDS.find(c => c.id === id))),
-        cpuTeam: shuffled.slice(0, 3).map(makeFighter),
-        pIdx: 0,
-        cIdx: 0,
-        mp: 2,
-        maxMp: 4,
-      };
-      document.getElementById('battle-setup').classList.add('hidden');
-      document.getElementById('battle-arena').classList.remove('hidden');
-      document.getElementById('battle-log').innerHTML = '';
-      addLog('⚔️ バトル開始！相手のミーム軍団を倒せ！', 'text-yellow-300 font-bold');
-      updateBattleUI();
-    }
-
-    function abortBattle() {
-      battleState.active = false;
-      renderBattleSetup();
-    }
-
-    function addLog(text, cls = 'text-slate-200') {
-      const log = document.getElementById('battle-log');
-      const div = document.createElement('div');
-      div.className = `${cls} bg-black/30 rounded-lg px-2.5 py-1.5 border border-white/5`;
-      div.textContent = text;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function showDamage(spotId, amount, isHeal = false) {
-      const spot = document.getElementById(spotId);
-      const pop = document.createElement('div');
-      pop.className = `dmg-popup font-cyber font-black text-2xl sm:text-3xl ${isHeal ? 'text-emerald-300' : 'text-yellow-300'}`;
-      pop.textContent = isHeal ? `+${amount}` : `-${amount}`;
-      spot.appendChild(pop);
-      setTimeout(() => pop.remove(), 900);
-    }
-
-    function animateEl(id, cls) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove(cls);
-      void el.offsetWidth;
-      el.classList.add(cls);
-    }
-
-    function updateBattleUI() {
-      const p = battleState.playerTeam[battleState.pIdx];
-      const c = battleState.cpuTeam[battleState.cIdx];
-
-      document.getElementById('battle-turn').textContent = battleState.turn;
-
-      // Player
-      document.getElementById('player-name').textContent = `${p.emoji} ${p.name}`;
-      document.getElementById('player-hp-bar').style.width = `${Math.max(0, (p.curHp / p.maxHp) * 100)}%`;
-      document.getElementById('player-hp-text').textContent = `${Math.max(0, p.curHp)}/${p.maxHp}`;
-      document.getElementById('player-mp-bar').style.width = `${(battleState.mp / battleState.maxMp) * 100}%`;
-      document.getElementById('player-mp-text').textContent = `${battleState.mp}/${battleState.maxMp}`;
-      document.getElementById('player-card-spot').innerHTML = createCardHTML(p, { compact: true });
-
-      // CPU
-      document.getElementById('cpu-name').textContent = `${c.emoji} ${c.name}`;
-      document.getElementById('cpu-hp-bar').style.width = `${Math.max(0, (c.curHp / c.maxHp) * 100)}%`;
-      document.getElementById('cpu-hp-text').textContent = `${Math.max(0, c.curHp)}/${c.maxHp}`;
-      document.getElementById('cpu-card-spot').innerHTML = createCardHTML(c, { compact: true });
-
-      // 生存ドット
-      document.getElementById('player-dots').innerHTML = battleState.playerTeam.map(m =>
-        `<span class="w-2.5 h-2.5 rounded-full ${m.curHp > 0 ? 'bg-cyan-400 shadow-[0_0_6px_#00f0ff]' : 'bg-slate-700'}"></span>`
-      ).join('');
-      document.getElementById('cpu-dots').innerHTML = battleState.cpuTeam.map(m =>
-        `<span class="w-2.5 h-2.5 rounded-full ${m.curHp > 0 ? 'bg-rose-400 shadow-[0_0_6px_#fb7185]' : 'bg-slate-700'}"></span>`
-      ).join('');
-
-      // コマンドボタン状態
-      document.getElementById('cmd-skill-name').textContent = `🔥 ${p.skill}`;
-      document.getElementById('cmd-attack').disabled = battleState.busy;
-      document.getElementById('cmd-skill').disabled = battleState.busy || battleState.mp < 2;
-      const aliveSubs = battleState.playerTeam.filter((m, i) => i !== battleState.pIdx && m.curHp > 0).length;
-      document.getElementById('cmd-switch').disabled = battleState.busy || aliveSubs === 0;
-
-      // 各コマンドボタン直下のリアルタイム説明文更新
-      const atkMin = Math.max(5, Math.round(p.atk * 0.9));
-      const atkMax = Math.max(5, Math.round(p.atk * 1.15));
-      document.getElementById('cmd-attack-desc').innerHTML =
-        `敵に <span class="text-yellow-300 font-black">${atkMin}〜${atkMax}</span> ダメージを与え、MPを <span class="text-cyan-300 font-black">+1</span> 回復する`;
-
-      const skillMin = Math.max(5, Math.round(p.atk * 1.85 * 0.9));
-      const skillMax = Math.max(5, Math.round(p.atk * 1.85 * 1.15));
-      const skillHeal = Math.round(p.maxHp * 0.18);
-      document.getElementById('cmd-skill-desc').innerHTML =
-        `<span class="font-bold text-white">${p.skillDesc}</span><br><span class="text-yellow-300 font-black">${skillMin}〜${skillMax}</span> ダメージ ＋ HP <span class="text-emerald-300 font-black">${skillHeal}</span> 回復`;
-
-      const skillStatusEl = document.getElementById('cmd-skill-status');
-      if (battleState.mp >= 2) {
-        skillStatusEl.textContent = '使用可 (MP2)';
-        skillStatusEl.className = 'text-[10px] font-cyber font-bold text-emerald-300';
-      } else {
-        skillStatusEl.textContent = `あとMP ${2 - battleState.mp}`;
-        skillStatusEl.className = 'text-[10px] font-cyber font-bold text-rose-300';
-      }
-
-      document.getElementById('cmd-switch-desc').textContent = aliveSubs > 0
-        ? `残り ${aliveSubs} 枚と交代可能（交代するとこのターンは行動終了）`
-        : '交代できる控えカードがありません';
-    }
-
-    function calcDamage(atk, mult = 1) {
-      return Math.max(5, Math.round(atk * mult * (0.9 + Math.random() * 0.25)));
-    }
-
-    function playerAction(type) {
-      if (battleState.busy || !battleState.active) return;
-      battleState.busy = true;
-      updateBattleUI();
-
-      const p = battleState.playerTeam[battleState.pIdx];
-      const c = battleState.cpuTeam[battleState.cIdx];
-
-      if (type === 'attack') {
-        const dmg = calcDamage(p.atk, 1.0);
-        battleState.mp = Math.min(battleState.maxMp, battleState.mp + 1);
-        c.curHp = Math.max(0, c.curHp - dmg);
-        SE.hit();
-        animateEl('player-card-spot', 'anim-atk-player');
-        animateEl('cpu-card-spot', 'anim-hit');
-        showDamage('cpu-card-spot', dmg);
-        addLog(`▶ ${p.name}の攻撃！${c.name}に ${dmg} ダメージ！`, 'text-cyan-200');
-      } else if (type === 'skill') {
-        battleState.mp = Math.max(0, battleState.mp - 2);
-        const dmg = calcDamage(p.atk, 1.85);
-        const heal = Math.round(p.maxHp * 0.18);
-        c.curHp = Math.max(0, c.curHp - dmg);
-        p.curHp = Math.min(p.maxHp, p.curHp + heal);
-        SE.skill();
-        flashScreen();
-        animateEl('player-card-spot', 'anim-atk-player');
-        animateEl('cpu-card-spot', 'anim-hit');
-        showDamage('cpu-card-spot', dmg);
-        setTimeout(() => showDamage('player-card-spot', heal, true), 180);
-        addLog(`✨ ${p.name}の必殺「${p.skill}」！${dmg} ダメージ＋HP ${heal} 回復！`, 'text-yellow-300 font-bold');
-      }
-
-      updateBattleUI();
-
-      setTimeout(() => {
-        if (checkBattleEndOrNextCpu()) return;
-        cpuTurn();
-      }, 650);
-    }
-
-    function checkBattleEndOrNextCpu() {
-      const c = battleState.cpuTeam[battleState.cIdx];
-      if (c.curHp <= 0) {
-        addLog(`💥 ${c.name}を倒した！`, 'text-emerald-300 font-bold');
-        const nextIdx = battleState.cpuTeam.findIndex(m => m.curHp > 0);
-        if (nextIdx === -1) {
-          finishBattle(true);
-          return true;
-        }
-        battleState.cIdx = nextIdx;
-        addLog(`CPUは「${battleState.cpuTeam[nextIdx].name}」を繰り出した！`, 'text-rose-300');
-        battleState.turn++;
-        battleState.busy = false;
-        updateBattleUI();
-        return true;
-      }
-      return false;
-    }
-
-    function cpuTurn() {
-      if (!battleState.active) return;
-      const p = battleState.playerTeam[battleState.pIdx];
-      const c = battleState.cpuTeam[battleState.cIdx];
-      const useSkill = Math.random() < 0.28;
-      const dmg = calcDamage(c.atk, useSkill ? 1.45 : 0.92);
-      p.curHp = Math.max(0, p.curHp - dmg);
-
-      if (useSkill) {
-        SE.skill();
-        addLog(`⚠ CPU ${c.name}の必殺「${c.skill}」！${dmg} ダメージ！`, 'text-rose-300 font-bold');
-      } else {
-        SE.hit();
-        addLog(`◀ CPU ${c.name}の攻撃！${dmg} ダメージ！`, 'text-rose-200');
-      }
-      animateEl('cpu-card-spot', 'anim-atk-cpu');
-      animateEl('player-card-spot', 'anim-hit');
-      showDamage('player-card-spot', dmg);
-      updateBattleUI();
-
-      setTimeout(() => {
-        if (p.curHp <= 0) {
-          addLog(`💀 ${p.name}は力尽きた…`, 'text-rose-400 font-bold');
-          const nextIdx = battleState.playerTeam.findIndex(m => m.curHp > 0);
-          if (nextIdx === -1) {
-            finishBattle(false);
-            return;
-          }
-          battleState.pIdx = nextIdx;
-          addLog(`次は「${battleState.playerTeam[nextIdx].name}」が出撃！`, 'text-cyan-300');
-        }
-        battleState.turn++;
-        battleState.busy = false;
-        updateBattleUI();
-      }, 600);
-    }
-
-    function openSwitchModal() {
-      if (battleState.busy) return;
-      SE.click();
-      const box = document.getElementById('switch-options');
-      box.innerHTML = battleState.playerTeam.map((m, i) => {
-        if (i === battleState.pIdx || m.curHp <= 0) return '';
-        return `
-          <button onclick="doSwitch(${i})" class="bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 rounded-xl p-3 flex flex-col items-center gap-1 transition">
-            <span class="text-3xl">${m.emoji}</span>
-            <span class="text-xs font-black text-white">${m.name}</span>
-            <span class="text-[10px] text-emerald-300 font-cyber">HP ${m.curHp}/${m.maxHp}</span>
-          </button>
-        `;
-      }).join('');
-      const modal = document.getElementById('switch-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSwitchModal() {
-      const modal = document.getElementById('switch-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function doSwitch(idx) {
-      closeSwitchModal();
-      battleState.busy = true;
-      battleState.pIdx = idx;
-      SE.flip();
-      addLog(`🔄 「${battleState.playerTeam[idx].name}」に交代した！`, 'text-cyan-300');
-      updateBattleUI();
-      setTimeout(cpuTurn, 500);
-    }
-
-    function finishBattle(win) {
-      battleState.active = false;
-      battleState.busy = false;
-      const reward = win ? 150 : 30;
-      state.coins += reward;
-      saveState();
-      updateHeaderUI();
-
-      if (win) SE.win(); else SE.lose();
-
-      document.getElementById('result-emoji').textContent = win ? '🏆' : '😭';
-      document.getElementById('result-title').textContent = win ? 'VICTORY!' : 'DEFEAT...';
-      document.getElementById('result-title').className = `font-cyber text-3xl font-black mb-1 ${win ? 'text-yellow-300' : 'text-rose-400'}`;
-      document.getElementById('result-sub').textContent = win ? '見事ミームバトルに勝利！' : '惜しかった！パックで強化して再挑戦しよう';
-      document.getElementById('result-reward').textContent = `+${reward} P`;
-
-      const modal = document.getElementById('result-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResultModal(nextTab) {
-      const modal = document.getElementById('result-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      switchTab(nextTab);
-    }
-
-    function openResetModal() {
-      SE.click();
-      const modal = document.getElementById('reset-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeResetModal() {
-      const modal = document.getElementById('reset-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function executeResetData() {
-      state = {
-        coins: 600,
-        owned: {},
-        lastBonusDate: '',
-        muted: state.muted,
-      };
-      selectedTeamIds = [];
-      tradeGiveIds = [];
-      tradeNpcOfferIds = [];
-      tradeCode = '';
-      battleState.active = false;
-      battleState.busy = false;
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {
-        console.warn('localStorage remove failed', e);
-      }
-      saveState();
-      updateHeaderUI();
-      closeResetModal();
-      resetGachaStage();
-      renderCollection();
-      renderBattleSetup();
-      renderTradeSelect();
-      switchTab('gacha');
-      SE.error();
-      showToast('データを初期化しました（600Pから再開）');
-    }
-
-    /* =====================================================================
-       6. パック開封（ガチャ）ロジック
-       ===================================================================== */
-    let currentPulls = [];
-    let isPulling = false;
-
-    function rollCard() {
-      const r = Math.random() * 100;
-      let rarity = 'N';
-      if (r < 3) rarity = 'UR';
-      else if (r < 15) rarity = 'SR';
-      else if (r < 45) rarity = 'R';
-      const pool = CARDS.filter(c => c.rarity === rarity);
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    function openGacha(count) {
-      if (isPulling) return;
-      const cost = count === 1 ? 90 : count === 5 ? 400 : 500;
-      if (state.coins < cost) {
-        SE.error();
-        showToast('ポイント不足！デイリーボーナスかバトルで稼ごう');
-        return;
-      }
-      noCardsEl.classList.add('hidden');
-      updateTradeTray();
-
-      poolGrid.innerHTML = ownedCards.map(card => {
-        const ownedCnt = state.owned[card.id] || 0;
-        const selCnt = countInArray(tradeGiveIds, card.id);
-        const remainCnt = ownedCnt - selCnt;
-        return `
-          <div class="relative rounded-2xl transition ${selCnt > 0 ? 'ring-4 ring-emerald-400' : 'opacity-95 hover:opacity-100'}" onclick="addTradeCard('${card.id}')">
-            ${selCnt > 0 ? `<div class="absolute -top-2 -right-2 z-30 bg-emerald-400 text-slate-950 font-black px-2 py-0.5 rounded-full shadow text-[10px]">選択 ${selCnt}</div>` : ''}
-            ${createCardHTML(card, { compact: true, count: remainCnt })}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addTradeCard(id) {
-      const ownedCnt = state.owned[id] || 0;
-      const selCnt = countInArray(tradeGiveIds, id);
-      if (tradeGiveIds.length >= 6) {
-        SE.error();
-        showToast('トレードは1回につき最大6枚までです！');
-        return;
-      }
-      if (selCnt >= ownedCnt) {
-        SE.error();
-        showToast('これ以上このカードを所持していません！');
-        return;
-      }
-      SE.click();
-      tradeGiveIds.push(id);
-      renderTradeSelect();
-    }
-
-    function removeTradeCardAt(idx) {
-      SE.click();
-      tradeGiveIds.splice(idx, 1);
-      renderTradeSelect();
-    }
-
-    function updateTradeTray() {
-      document.getElementById('trade-sel-count').textContent = tradeGiveIds.length;
-      document.getElementById('trade-issue-btn').disabled = tradeGiveIds.length === 0;
-      const tray = document.getElementById('trade-selected-tray');
-      let html = '';
-      for (let i = 0; i < 6; i++) {
-        const id = tradeGiveIds[i];
-        if (id) {
-          const card = CARDS.find(c => c.id === id);
-          html += `
-            <div onclick="removeTradeCardAt(${i})" title="クリックで外す" class="h-20 rounded-xl border-2 border-emerald-400 bg-gradient-to-br ${card.bg} flex flex-col items-center justify-center p-1 cursor-pointer hover:opacity-80 relative">
-              <span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center">✕</span>
-              <span class="text-2xl">${card.emoji}</span>
-              <span class="text-[9px] font-black text-white truncate max-w-full">${card.name}</span>
-            </div>
-          `;
-        } else {
-          html += `<div class="h-20 rounded-xl border-2 border-dashed border-white/15 bg-black/25 flex items-center justify-center text-[10px] text-slate-500 font-bold">${i + 1}</div>`;
-        }
-      }
-      tray.innerHTML = html;
-    }
-
-    function pickNpcCounterCard(giveCard) {
-      // 出されたカードのレアリティと同じものを基本候補にしつつ、可能なら別カードを選ぶ
-      const sameRarity = CARDS.filter(c => c.rarity === giveCard.rarity && c.id !== giveCard.id);
-      if (sameRarity.length > 0) {
-        return sameRarity[Math.floor(Math.random() * sameRarity.length)].id;
-      }
-      return CARDS[Math.floor(Math.random() * CARDS.length)].id;
-    }
-
-    function issueTradeCode() {
-      if (tradeGiveIds.length === 0) return;
-      SE.rare();
-      // ランダムな4桁コード発行（1000〜9999）
-      tradeCode = String(Math.floor(1000 + Math.random() * 9000));
-      tradeNpc = TRADE_NPCS[Math.floor(Math.random() * TRADE_NPCS.length)];
-      tradeNpcOfferIds = tradeGiveIds.map(id => pickNpcCounterCard(CARDS.find(c => c.id === id)));
-
-      document.getElementById('trade-npc-emoji').textContent = tradeNpc.emoji;
-      document.getElementById('trade-npc-name').textContent = tradeNpc.name;
-      document.getElementById('trade-npc-msg').textContent = tradeNpc.msg;
-      document.getElementById('trade-generated-code').textContent = tradeCode;
-      document.getElementById('trade-code-input').value = '';
-
-      document.getElementById('trade-give-count').textContent = `${tradeGiveIds.length}枚`;
-      document.getElementById('trade-get-count').textContent = `${tradeNpcOfferIds.length}枚`;
-
-      document.getElementById('trade-give-preview').innerHTML = tradeGiveIds.map(id =>
-        createCardHTML(CARDS.find(c => c.id === id), { compact: true })
-      ).join('');
-      document.getElementById('trade-get-preview').innerHTML = tradeNpcOfferIds.map(id =>
-        createCardHTML(CARDS.find(c => c.id === id), { compact: true })
-      ).join('');
-
-      document.getElementById('trade-step-select').classList.add('hidden');
-      document.getElementById('trade-step-confirm').classList.remove('hidden');
-      document.getElementById('trade-step-done').classList.add('hidden');
-      showToast(`🔑 トレードコード「${tradeCode}」を発行しました！`);
-    }
-
-    function confirmTrade() {
-      const inputVal = document.getElementById('trade-code-input').value.trim();
-      if (inputVal !== tradeCode) {
-        SE.error();
-        showToast('4桁のトレードコードが一致しません！');
-        return;
-      }
-
-      // 所持数チェック＆減算
-      for (const id of tradeGiveIds) {
-        if ((state.owned[id] || 0) <= 0) {
-          SE.error();
-          showToast('エラー：所持カードが不足しています');
-          return;
-        }
-      }
-      for (const id of tradeGiveIds) {
-        state.owned[id] -= 1;
-        if (state.owned[id] <= 0) delete state.owned[id];
-      }
-      // NPCカード加算
-      for (const id of tradeNpcOfferIds) {
-        state.owned[id] = (state.owned[id] || 0) + 1;
-      }
-      saveState();
-      updateHeaderUI();
-
-      // 交換演出
-      const swapIcon = document.getElementById('trade-swap-icon');
-      swapIcon.classList.add('anim-trade-swap');
-      SE.trade();
-      flashScreen();
-
-      setTimeout(() => {
-        swapIcon.classList.remove('anim-trade-swap');
-        document.getElementById('trade-step-confirm').classList.add('hidden');
-        document.getElementById('trade-step-done').classList.remove('hidden');
-        document.getElementById('trade-done-cards').innerHTML = tradeNpcOfferIds.map(id => {
-          const card = CARDS.find(c => c.id === id);
-          return `<div class="w-32 sm:w-36 card-scene">${createCardHTML(card, { compact: true })}</div>`;
-        }).join('');
-        tradeGiveIds = [];
-        tradeNpcOfferIds = [];
-        tradeCode = '';
-        showToast('🎉 トレード成立！カードを受け取りました！');
-      }, 650);
-    }
-
-    function resetTrade() {
-      SE.click();
-      tradeGiveIds = [];
-      tradeNpcOfferIds = [];
-      tradeCode = '';
-      renderTradeSelect();
-    }
-
-    /* =====================================================================
-       初期化
-       ===================================================================== */
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderCollection();
-    });
-  </script>
-  <script>
-window.addEventListener("error", (e) => {
-  alert("ERR: " + e.message + " / L" + e.lineno);
-});
-window.addEventListener("unhandledrejection", (e) => {
-  alert("PROMISE: " + e.reason);
-});
-</script>
-
+    <div class="gacha-grid">
+      <button class="gacha-1" type="button" onclick="openGacha(1)">1パック開封 90P</button>
+      <button class="gacha-5" type="button" onclick="openGacha(5)">5連パック 400P</button>
+      <button class="gacha-10" type="button" onclick="openGacha(10)">🔥 10連パック！ 500P 爆安</button>
+    </div>
+  </section>
+
+  <section id="tab-collection" class="panel hidden">
+    <div class="banner-title">図鑑</div>
+    <div class="status" id="collectionSummary">所持数: 0 / 18</div>
+    <div class="grid-cards" id="collectionGrid"></div>
+  </section>
+
+  <section id="tab-battle" class="panel hidden">
+    <div class="banner-title">シングルバトル</div>
+    <div class="status" id="battleLog">一番強い所持カードでCPUと戦えるよ！</div>
+    <button class="bonus-btn" type="button" onclick="runBattle()">バトル開始</button>
+  </section>
+
+  <section id="tab-trade" class="panel hidden">
+    <div class="banner-title">トレード（ポイント交換）</div>
+    <div class="status" id="tradeLog">ダブりカード1枚につき +50P と交換できるよ。</div>
+    <button class="bonus-btn" type="button" onclick="tradeDuplicate()">ダブりを1枚 +50P に変換</button>
+  </section>
+</div>
 
 <script>
 const STORAGE_KEY = "kintama_trade_card_v1";
 const CARDS = [
-  { id: 1, name: "草生やすマン", rarity: "N", atk: 40, hp: 100 },
-  { id: 2, name: "既読スルーの番人", rarity: "N", atk: 50, hp: 110 },
-  { id: 3, name: "Wi-Fi 1本バー", rarity: "N", atk: 45, hp: 120 },
-  { id: 4, name: "寝落ち職人", rarity: "N", atk: 55, hp: 95 },
-  { id: 5, name: "充電1%の勇者", rarity: "R", atk: 75, hp: 130 },
-  { id: 6, name: "深夜テンション", rarity: "R", atk: 85, hp: 115 },
-  { id: 7, name: "課金圧の精霊", rarity: "R", atk: 70, hp: 150 },
-  { id: 8, name: "誤字脱字の魔人", rarity: "R", atk: 80, hp: 125 },
-  { id: 9, name: "再起動マスター", rarity: "SR", atk: 110, hp: 170 },
-  { id: 10, name: "バグすら仕様", rarity: "SR", atk: 120, hp: 160 },
-  { id: 11, name: "神引きのオーラ", rarity: "SR", atk: 105, hp: 190 },
-  { id: 12, name: "伝説のコピペ", rarity: "SR", atk: 115, hp: 175 },
-  { id: 13, name: "深淵のKINTAMA", rarity: "UR", atk: 160, hp: 240 },
-  { id: 14, name: "無敵のローカルセーブ", rarity: "UR", atk: 150, hp: 260 },
-  { id: 15, name: "爆安10連の帝王", rarity: "UR", atk: 170, hp: 220 },
-  { id: 16, name: "4桁コードの賢者", rarity: "UR", atk: 155, hp: 250 },
-  { id: 17, name: "音量全開の使者", rarity: "UR", atk: 165, hp: 230 },
-  { id: 18, name: "全知全能のミーム神", rarity: "UR", atk: 190, hp: 280 }
+  { id: 1, name: "草生やすマン", rarity: "N", atk: 40, hp: 100, emoji: "🌿" },
+  { id: 2, name: "既読スルーの番人", rarity: "N", atk: 50, hp: 110, emoji: "👀" },
+  { id: 3, name: "Wi-Fi 1本バー", rarity: "N", atk: 45, hp: 120, emoji: "📶" },
+  { id: 4, name: "寝落ち職人", rarity: "N", atk: 55, hp: 95, emoji: "😴" },
+  { id: 5, name: "充電1%の勇者", rarity: "R", atk: 75, hp: 130, emoji: "🪫" },
+  { id: 6, name: "深夜テンション", rarity: "R", atk: 85, hp: 115, emoji: "🦉" },
+  { id: 7, name: "課金圧の精霊", rarity: "R", atk: 70, hp: 150, emoji: "💸" },
+  { id: 8, name: "誤字脱字の魔人", rarity: "R", atk: 80, hp: 125, emoji: "⌨️" },
+  { id: 9, name: "再起動マスター", rarity: "SR", atk: 110, hp: 170, emoji: "🔄" },
+  { id: 10, name: "バグすら仕様", rarity: "SR", atk: 120, hp: 160, emoji: "🐞" },
+  { id: 11, name: "神引きのオーラ", rarity: "SR", atk: 105, hp: 190, emoji: "✨" },
+  { id: 12, name: "伝説のコピペ", rarity: "SR", atk: 115, hp: 175, emoji: "📋" },
+  { id: 13, name: "深淵のKINTAMA", rarity: "UR", atk: 160, hp: 240, emoji: "🟣" },
+  { id: 14, name: "無敵のローカルセーブ", rarity: "UR", atk: 150, hp: 260, emoji: "💾" },
+  { id: 15, name: "爆安10連の帝王", rarity: "UR", atk: 170, hp: 220, emoji: "👑" },
+  { id: 16, name: "4桁コードの賢者", rarity: "UR", atk: 155, hp: 250, emoji: "🔢" },
+  { id: 17, name: "音量全開の使者", rarity: "UR", atk: 165, hp: 230, emoji: "🔊" },
+  { id: 18, name: "全知全能のミーム神", rarity: "UR", atk: 190, hp: 280, emoji: "🤡" }
 ];
 
 function getState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        points: typeof parsed.points === "number" ? parsed.points : 600,
+        owned: Array.isArray(parsed.owned) ? parsed.owned : [],
+        lastBonusDate: parsed.lastBonusDate || ""
+      };
+    }
   } catch (e) {}
   return { points: 600, owned: [], lastBonusDate: "" };
 }
@@ -2073,37 +196,15 @@ function saveState(st) {
 }
 
 function syncPointsUI(points) {
-  // 1. 「リセット」や「+600P ボーナス」と同じ行にある、ダイヤ横のポイント表示を優先して探す
-  const bonusBtn = Array.from(document.querySelectorAll("button")).find((b) =>
-    b.textContent.includes("ボーナス")
-  );
-  if (bonusBtn && bonusBtn.previousElementSibling) {
-    const target = bonusBtn.previousElementSibling;
-    const numEl = target.querySelector("span, strong, b") || target;
-    if (/\d/.test(numEl.textContent)) {
-      numEl.textContent = points + " P";
-      return;
-    }
-  }
-
-  // 2. 見つからない場合の保険（ボタン外で「数字 P」だけの表示を1つ更新）
-  const fallback = Array.from(document.querySelectorAll("div, span")).find((node) => {
-    if (node.closest("button")) return false;
-    if (node.children.length !== 0) return false;
-    return /^\d+\s*P$/.test(node.textContent.trim());
-  });
-  if (fallback) {
-    fallback.textContent = points + " P";
-  }
+  const el = document.getElementById("pointDisplay");
+  if (el) el.textContent = points + " P";
 }
-
-
 
 function pickCard() {
   const r = Math.random() * 100;
-  const pool = r < 3 ? "UR" : r < 15 ? "SR" : r < 45 ? "R" : "N";
-  const candidates = CARDS.filter((c) => c.rarity === pool);
-  return candidates[Math.floor(Math.random() * candidates.length)];
+  const rarity = r < 3 ? "UR" : r < 15 ? "SR" : r < 45 ? "R" : "N";
+  const pool = CARDS.filter((c) => c.rarity === rarity);
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 window.claimBonus = function () {
@@ -2133,11 +234,18 @@ window.openGacha = function (count) {
   for (let i = 0; i < n; i++) {
     const card = pickCard();
     st.owned.push(card.id);
-    pulls.push("[" + card.rarity + "] " + card.name);
+    pulls.push(card);
   }
   saveState(st);
   syncPointsUI(st.points);
-  alert(n + "連結果（-" + cost + "P）\n" + pulls.join("\n"));
+
+  const last = pulls[pulls.length - 1];
+  document.getElementById("cardEmoji").textContent = last.emoji;
+  document.getElementById("cardName").textContent = "[" + last.rarity + "] " + last.name;
+  document.getElementById("cardSub").textContent = "ATK " + last.atk + " / HP " + last.hp;
+
+  alert(n + "連結果（-" + cost + "P）\n" + pulls.map((c) => "[" + c.rarity + "] " + c.name).join("\n"));
+  renderCollection();
 };
 
 window.openResetModal = function () {
@@ -2145,11 +253,88 @@ window.openResetModal = function () {
   const fresh = { points: 600, owned: [], lastBonusDate: "" };
   saveState(fresh);
   syncPointsUI(fresh.points);
+  renderCollection();
   alert("リセット完了！600 P に戻ったよ。");
+};
+
+window.switchTab = function (tabName) {
+  const names = ["gacha", "collection", "battle", "trade"];
+  names.forEach((name) => {
+    const sec = document.getElementById("tab-" + name);
+    const btn = document.getElementById("btn-" + name);
+    if (sec) sec.classList.toggle("hidden", name !== tabName);
+    if (btn) btn.classList.toggle("active", name === tabName);
+  });
+  if (tabName === "collection") renderCollection();
+};
+
+function renderCollection() {
+  const st = getState();
+  const counts = {};
+  st.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+  const uniqueCount = Object.keys(counts).length;
+  document.getElementById("collectionSummary").textContent =
+    "種類: " + uniqueCount + " / " + CARDS.length + "（累計所持: " + st.owned.length + "枚）";
+
+  const grid = document.getElementById("collectionGrid");
+  grid.innerHTML = CARDS.map((c) => {
+    const n = counts[c.id] || 0;
+    return `<div class="mini-card ${n === 0 ? "locked" : ""}">
+      <div class="rarity">${c.rarity} ×${n}</div>
+      <div style="font-size:28px;">${c.emoji}</div>
+      <div style="font-weight:800;font-size:14px;">${c.name}</div>
+      <div style="font-size:12px;color:#94a3b8;">ATK ${c.atk} / HP ${c.hp}</div>
+    </div>`;
+  }).join("");
+}
+
+window.runBattle = function () {
+  const st = getState();
+  if (st.owned.length === 0) {
+    document.getElementById("battleLog").textContent = "まずは開封タブでカードを1枚引いてね！";
+    return;
+  }
+  const best = st.owned
+    .map((id) => CARDS.find((c) => c.id === id))
+    .filter(Boolean)
+    .sort((a, b) => (b.atk + b.hp) - (a.atk + a.hp))[0];
+  const cpuPower = 160 + Math.floor(Math.random() * 170);
+  const myPower = best.atk + best.hp;
+  const win = myPower >= cpuPower;
+  if (win) {
+    st.points += 100;
+    saveState(st);
+    syncPointsUI(st.points);
+  }
+  document.getElementById("battleLog").textContent =
+    `あなた: ${best.name}（戦力 ${myPower}） vs CPU（戦力 ${cpuPower}）\n` +
+    (win ? "勝利！+100P 獲得！" : "敗北… もう少し強いカードを引いてみよう！");
+};
+
+window.tradeDuplicate = function () {
+  const st = getState();
+  const counts = {};
+  st.owned.forEach((id) => { counts[id] = (counts[id] || 0) + 1; });
+  const dupId = Object.keys(counts).map(Number).find((id) => counts[id] >= 2);
+  if (!dupId) {
+    document.getElementById("tradeLog").textContent = "交換できるダブりカードがないよ！";
+    return;
+  }
+  const idx = st.owned.indexOf(dupId);
+  st.owned.splice(idx, 1);
+  st.points += 50;
+  saveState(st);
+  syncPointsUI(st.points);
+  renderCollection();
+  const card = CARDS.find((c) => c.id === dupId);
+  document.getElementById("tradeLog").textContent = `「${card.name}」のダブりを交換して +50P ゲット！`;
 };
 
 window.addEventListener("DOMContentLoaded", () => {
   syncPointsUI(getState().points);
+  renderCollection();
 });
 </script>
-</body></html>
+</body>
+</html>
+    
