@@ -2038,8 +2038,99 @@ window.addEventListener("unhandledrejection", (e) => {
 
 
 <script>
-window.openResetModal = () => alert("リセット処理はこれからつなぐよ！");
-window.claimBonus = () => alert("ボーナス処理はこれからつなぐよ！");
-window.openGacha = (n) => alert(n + "連ガチャ処理はこれからつなぐよ！");
+const STORAGE_KEY = "kintama_trade_card_v1";
+const CARDS = [
+  { id: 1, name: "草生やすマン", rarity: "N", atk: 40, hp: 100 },
+  { id: 2, name: "既読スルーの番人", rarity: "N", atk: 50, hp: 110 },
+  { id: 3, name: "Wi-Fi 1本バー", rarity: "N", atk: 45, hp: 120 },
+  { id: 4, name: "寝落ち職人", rarity: "N", atk: 55, hp: 95 },
+  { id: 5, name: "充電1%の勇者", rarity: "R", atk: 75, hp: 130 },
+  { id: 6, name: "深夜テンション", rarity: "R", atk: 85, hp: 115 },
+  { id: 7, name: "課金圧の精霊", rarity: "R", atk: 70, hp: 150 },
+  { id: 8, name: "誤字脱字の魔人", rarity: "R", atk: 80, hp: 125 },
+  { id: 9, name: "再起動マスター", rarity: "SR", atk: 110, hp: 170 },
+  { id: 10, name: "バグすら仕様", rarity: "SR", atk: 120, hp: 160 },
+  { id: 11, name: "神引きのオーラ", rarity: "SR", atk: 105, hp: 190 },
+  { id: 12, name: "伝説のコピペ", rarity: "SR", atk: 115, hp: 175 },
+  { id: 13, name: "深淵のKINTAMA", rarity: "UR", atk: 160, hp: 240 },
+  { id: 14, name: "無敵のローカルセーブ", rarity: "UR", atk: 150, hp: 260 },
+  { id: 15, name: "爆安10連の帝王", rarity: "UR", atk: 170, hp: 220 },
+  { id: 16, name: "4桁コードの賢者", rarity: "UR", atk: 155, hp: 250 },
+  { id: 17, name: "音量全開の使者", rarity: "UR", atk: 165, hp: 230 },
+  { id: 18, name: "全知全能のミーム神", rarity: "UR", atk: 190, hp: 280 }
+];
+
+function getState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { points: 600, owned: [], lastBonusDate: "" };
+}
+
+function saveState(st) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+}
+
+function syncPointsUI(points) {
+  document.querySelectorAll("*").forEach((el) => {
+    if (el.children.length === 0 && /\b\d+\s*P\b/.test(el.textContent.trim())) {
+      el.textContent = points + " P";
+    }
+  });
+}
+
+function pickCard() {
+  const r = Math.random() * 100;
+  const pool = r < 3 ? "UR" : r < 15 ? "SR" : r < 45 ? "R" : "N";
+  const candidates = CARDS.filter((c) => c.rarity === pool);
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+window.claimBonus = function () {
+  const st = getState();
+  const today = new Date().toISOString().slice(0, 10);
+  if (st.lastBonusDate === today) {
+    alert("今日の+600Pボーナスは受け取り済みだよ！");
+    return;
+  }
+  st.points += 600;
+  st.lastBonusDate = today;
+  saveState(st);
+  syncPointsUI(st.points);
+  alert("+600P ゲット！いま " + st.points + " P");
+};
+
+window.openGacha = function (count) {
+  const n = Number(count) || 1;
+  const cost = n === 10 ? 500 : n === 5 ? 400 : 90;
+  const st = getState();
+  if (st.points < cost) {
+    alert("ポイントが足りないよ！（必要: " + cost + "P / 所持: " + st.points + "P）");
+    return;
+  }
+  st.points -= cost;
+  const pulls = [];
+  for (let i = 0; i < n; i++) {
+    const card = pickCard();
+    st.owned.push(card.id);
+    pulls.push("[" + card.rarity + "] " + card.name);
+  }
+  saveState(st);
+  syncPointsUI(st.points);
+  alert(n + "連結果（-" + cost + "P）\n" + pulls.join("\n"));
+};
+
+window.openResetModal = function () {
+  if (!confirm("ポイントと所持カードを初期状態（600P）にリセットする？")) return;
+  const fresh = { points: 600, owned: [], lastBonusDate: "" };
+  saveState(fresh);
+  syncPointsUI(fresh.points);
+  alert("リセット完了！600 P に戻ったよ。");
+};
+
+window.addEventListener("DOMContentLoaded", () => {
+  syncPointsUI(getState().points);
+});
 </script>
 </body></html>
