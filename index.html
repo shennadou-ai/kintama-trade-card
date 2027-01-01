@@ -2027,5 +2027,14 @@
       renderCollection();
     });
   </script>
+  <script>
+window.addEventListener("error", (e) => {
+  alert("ERR: " + e.message + " / L" + e.lineno);
+});
+window.addEventListener("unhandledrejection", (e) => {
+  alert("PROMISE: " + e.reason);
+});
+</script>
+
 </body></html>
   
