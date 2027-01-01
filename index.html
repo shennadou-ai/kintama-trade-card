@@ -2027,5 +2027,13 @@
       renderCollection();
     });
   </script>
+
+  <script>
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  alert("OK: " + btn.textContent.trim());
+});
+</script>
 </body>
 </html>
