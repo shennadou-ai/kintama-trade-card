@@ -2073,12 +2073,16 @@ function saveState(st) {
 }
 
 function syncPointsUI(points) {
-  document.querySelectorAll("*").forEach((el) => {
-    if (el.children.length === 0 && /\b\d+\s*P\b/.test(el.textContent.trim())) {
-      el.textContent = points + " P";
-    }
+  const candidates = Array.from(document.querySelectorAll("div, span, p")).filter((node) => {
+    if (node.closest("button")) return false;
+    if (node.children.length !== 0) return false;
+    return /^\d+\s*P$/.test(node.textContent.trim());
   });
+  if (candidates[0]) {
+    candidates[0].textContent = points + " P";
+  }
 }
+
 
 function pickCard() {
   const r = Math.random() * 100;
