@@ -2073,15 +2073,30 @@ function saveState(st) {
 }
 
 function syncPointsUI(points) {
-  const candidates = Array.from(document.querySelectorAll("div, span, p")).filter((node) => {
+  // 1. 「リセット」や「+600P ボーナス」と同じ行にある、ダイヤ横のポイント表示を優先して探す
+  const bonusBtn = Array.from(document.querySelectorAll("button")).find((b) =>
+    b.textContent.includes("ボーナス")
+  );
+  if (bonusBtn && bonusBtn.previousElementSibling) {
+    const target = bonusBtn.previousElementSibling;
+    const numEl = target.querySelector("span, strong, b") || target;
+    if (/\d/.test(numEl.textContent)) {
+      numEl.textContent = points + " P";
+      return;
+    }
+  }
+
+  // 2. 見つからない場合の保険（ボタン外で「数字 P」だけの表示を1つ更新）
+  const fallback = Array.from(document.querySelectorAll("div, span")).find((node) => {
     if (node.closest("button")) return false;
     if (node.children.length !== 0) return false;
     return /^\d+\s*P$/.test(node.textContent.trim());
   });
-  if (candidates[0]) {
-    candidates[0].textContent = points + " P";
+  if (fallback) {
+    fallback.textContent = points + " P";
   }
 }
+
 
 
 function pickCard() {
